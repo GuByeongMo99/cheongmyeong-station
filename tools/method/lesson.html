@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>물건의 안쪽까지 · 청명역 3D 제작 노트</title>
+<style>
+*{box-sizing:border-box}
+:root{--page:#f6f4ec;--ink:#172826;--sub:#495953;--line:#cfcfc4;--gold:#ecbe75;--deep:#122725;--teal:#135a50;--brick:#98401c}
+body{margin:0;background:var(--page);font:16px/1.66 "Pretendard","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;color:var(--ink);letter-spacing:-.025em;word-break:keep-all;overflow-wrap:break-word}
+button,select,input{font:inherit;color:inherit;letter-spacing:inherit}
+button,a{touch-action:manipulation}
+button{border:0;padding:0;background:transparent;cursor:pointer}
+button:disabled{opacity:.4;cursor:auto}a{color:inherit;text-underline-offset:4px}
+button:focus-visible,a:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid #da8734;outline-offset:3px}
+[hidden]{display:none!important}
+main{max-width:1500px;margin:auto;padding:0 4.1vw}
+header{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;padding:21px 0 16px;gap:14px;border-bottom:1px solid var(--line)}
+mark{background:transparent;color:var(--brick);font-weight:700}
+header .name{display:flex;gap:13px;align-items:center}
+header .number{display:inline-flex;font:bold 11px/1.2 Arial,sans-serif;padding:6px 11px;color:white;border-radius:15px;background:var(--deep);letter-spacing:1.2px}
+header strong{font-size:15px}header .links{display:flex;gap:22px;flex-wrap:wrap;align-items:center;font-size:13px;font-weight:600}header a{text-decoration:none}
+header a:hover{color:var(--brick);text-decoration:underline}
+.head{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:21px 0 20px;flex-wrap:wrap}
+h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(25px,2.25vw,37px);line-height:1.36;letter-spacing:-.068em}
+#items,.tabs,.row{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+#items button{padding:7px 14px;border:1px solid transparent;border-radius:99px;color:var(--sub);font-size:14px;font-weight:600;white-space:nowrap}
+#items button:last-child{border:1px solid #baa782}
+#items button:hover{background:#ece8dd}
+#items button[aria-pressed=true]{background:var(--deep);color:var(--page);border-color:var(--deep)}
+#items button:last-child[aria-pressed=true]{background:#8b461d;border-color:#8b461d}
+#workbench{display:grid;grid-template-columns:minmax(0,1fr) clamp(310px,27vw,380px);border:1px solid #d1d0c5;background:#fffef9;align-items:stretch;box-shadow:0 10px 22px #5960580b}
+#stage{position:relative;overflow:hidden;isolation:isolate;min-height:clamp(475px,64vh,725px);background:radial-gradient(ellipse at 46% 38%,#47504c 0%,#2c3534 49%,#162020 100%);color:white;display:flex;flex-direction:column;justify-content:space-between}
+#stage::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(#f4f6ee32 .7px,transparent 1px);background-size:24px 24px;mask-image:linear-gradient(130deg,#000,transparent 55%,#000);opacity:.47;z-index:-2}
+#stage canvas{width:100%;height:100%;position:absolute;inset:0;z-index:0;touch-action:none;cursor:grab;outline-offset:-3px}
+#stage canvas:active{cursor:grabbing}
+#stageHead,#stageFoot{pointer-events:none;position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:18px 21px}
+#stageHead{align-items:start;background:linear-gradient(#16222070,transparent);text-shadow:0 1px 3px #0006}
+#stageFoot{background:linear-gradient(transparent,#0b1c1caa)}
+#stageFoot button,#stageHead button{pointer-events:auto}
+#plate{font-size:12px;font-weight:600;color:#eee9db;background:#0f201fcf;backdrop-filter:blur(9px);border:1px solid #e6f1df27;padding:5px 12px;border-radius:4px}
+#counter{font:12px/1.48 "Consolas",monospace;color:#f3dfbf;letter-spacing:0;padding:7px 1px}
+#help{font-size:12px;color:#f0f4f1d9}
+.cams{display:inline-flex;align-items:center;border:1px solid #fdfffc36;border-radius:5px;overflow:hidden;background:#122221bc}
+.cams button{padding:7px 11px;color:white;font-size:12px;min-height:34px;min-width:34px}
+.cams button+button{border-left:1px solid #fdfffc26}
+.cams button:hover,.cams button[aria-pressed=true]{background:#e5be7e;color:#292a22}
+#split{position:absolute;top:0;bottom:0;left:50%;width:1px;background:#faf2da40;pointer-events:none}
+#split span{display:block;white-space:nowrap;position:absolute;top:17px;background:#0f201fcf;font:600 13px/1.4 "Malgun Gothic",sans-serif;padding:5px 12px;border:1px solid #ffffff33;border-radius:4px}
+#split span:first-child{right:16px}#split span:last-child{left:16px;color:var(--gold)}
+#loading{position:absolute;inset:0;display:grid;place-items:center;padding:22px;text-align:center;pointer-events:none;color:#fffefa;background:#263532ed;z-index:2}
+#panel{display:flex;flex-direction:column;padding:22px 23px 18px;min-width:0}
+#steps{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding-bottom:17px}
+#steps button{border:1px solid var(--line);border-radius:4px;line-height:1.3;font-weight:600;font-size:13px;padding:8px 2px 9px;color:var(--sub)}
+#steps button[aria-pressed=true],.row button[aria-pressed=true]{background:#1d4741;border-color:#1d4741;color:#fff}
+#steps button:hover:not([aria-pressed=true]),.row button:hover:not([aria-pressed=true]){background:#e3ebe4}
+.term{font:700 11px/1.42 Arial,monospace;color:var(--brick);text-transform:uppercase;letter-spacing:.115em}
+#panel h2{font-size:23px;line-height:1.43;margin:5px 0 10px;letter-spacing:-.06em}
+#summary{font-size:14px;color:#34433f;line-height:1.74;min-height:4.7em}
+#controls{display:grid;gap:12px;margin-top:16px}
+.control{border-top:1px solid #deded4;padding-top:11px}
+.control b,.caption{font-size:13px;font-weight:650;display:flex;gap:7px;align-items:center;justify-content:space-between}
+.caption span,.caption output{font-variant-numeric:tabular-nums;color:var(--brick)}
+input[type=range]{display:block;width:100%;margin:4px 0 0;min-height:24px;accent-color:#1d544c;cursor:pointer}
+.ends{display:flex;justify-content:space-between;gap:5px;font-size:12px;color:#63706b}
+.row{gap:6px;margin-top:9px}
+.row button{font-size:13px;color:#30443f;border:1px solid var(--line);border-radius:4px;line-height:1.3;min-height:32px;padding:6px 9px}
+.row button small{display:block;font-size:11px;letter-spacing:0;font-variant-numeric:tabular-nums;margin-top:4px}
+.row.levels{display:grid;grid-template-columns:repeat(4,1fr)}
+.row.levels button{padding:9px 1px}
+#note{color:#55615c;line-height:1.68;font-size:13px;padding:15px 0 17px}
+#next{display:flex;align-items:center;justify-content:space-between;gap:9px;margin-top:auto;border-top:1px solid #deded4;padding-top:13px}
+#next a{font-size:13px;color:#455f5a}
+#forward{font-weight:700;color:var(--teal);font-size:14px}
+#below{display:flex;gap:15px;align-items:baseline;color:#536158;padding:13px 0 0;font-size:13px}
+#below b{color:var(--brick);white-space:nowrap}
+#text{max-width:1120px;margin:68px auto 85px}
+#text .intro{padding:0 0 21px;max-width:820px}
+#text .intro h2{font-size:clamp(27px,3vw,42px);letter-spacing:-.07em;line-height:1.34;margin:8px 0 16px}
+#text p{line-height:1.91;margin:9px 0 14px;color:#33433e}
+#text article{padding:33px 0 38px;border-top:1px solid #c4c9be}
+#text article h3{color:#112e29;font-size:clamp(21px,1.83vw,28px);line-height:1.45;letter-spacing:-.052em;margin-bottom:11px}
+#text article h3 span{font:400 .88em/1.5 Georgia,serif;color:#985635;margin-right:10px}
+#text article.with{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,41%);gap:5%;align-items:center}
+#text article.with.reverse{grid-template-columns:minmax(320px,41%) minmax(0,1fr)}
+#text article.reverse figure{grid-column:1;grid-row:1}
+#text figure img{display:block;width:100%;height:auto;border-radius:3px}
+#text figcaption{font-size:13px;color:#4e645d;margin:11px 0 0}
+#text .read{max-width:862px}
+#text strong{color:#112b26}
+#text table{font-size:15px;width:100%;border-collapse:collapse;margin:20px 0 15px;font-variant-numeric:tabular-nums}
+#text tr{border-bottom:1px solid #d3d5c9}
+#text th{text-align:left;font-size:13px;padding:12px 10px;background:#e4e8df;color:#264a3f}
+#text td{padding:14px 10px;vertical-align:top}
+#text .counts :is(th,td):not(:first-child){text-align:right}
+#text code{font:14px/1.65 "Consolas",monospace;color:#7e391c}
+#text a{color:var(--teal);font-weight:600}
+#text .fine{font-size:14px;color:#56615b}
+#text .return{font-size:14px;color:var(--teal);text-decoration:underline;text-underline-offset:4px}
+#text summary{font-size:15px;font-weight:650;cursor:pointer}
+#text details{padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+footer{padding:21px 0 37px;border-top:1px solid var(--line);display:flex;justify-content:space-between;font-size:13px;gap:13px;flex-wrap:wrap}
+@media(min-width:1600px){main{padding:0 44px}}
+@media(max-width:1100px){main{padding:0 3vw}#stageHead,#stageFoot{padding:14px}#panel{padding:17px}#help{max-width:182px}#items button{padding:7px 11px}}
+@media(max-width:870px){
+ #workbench{grid-template-columns:100%}#stage{min-height:0;height:clamp(360px,57vw,490px)}
+ .head{gap:10px;padding:15px 0}header{padding:15px 0 12px}
+ #panel{padding:18px 22px}#steps{max-width:460px}#summary{min-height:0}#panel h2{font-size:21px}
+ #text article.with,#text article.with.reverse{display:block}#text article.reverse figure,#text article.with figure{margin-top:20px}
+ #text .intro h2{font-size:30px}
+ #items button{padding:6px 10px}#text{margin:52px auto}
+}
+@media(max-width:560px){
+ main{padding:0 12px}body{font-size:15px}
+ header .number{display:none}header strong{font-size:13px}header .links{font-size:12px;gap:12px}header{gap:4px}
+ .head{display:block}#items{margin-top:12px;gap:6px 1px;justify-content:space-between}
+ #items button{font-size:13px;padding:6px clamp(5px,2.1vw,10px)}
+ h1{font-size:25px}
+ #stage{height:clamp(285px,82vw,380px)}
+ #stageHead,#stageFoot{padding:10px}#plate{font-size:11px;padding:4px 7px}
+ #counter{font-size:11px}#help{display:none}#stageFoot{justify-content:center}
+ #split span{top:10px}#panel{padding:16px}#steps{padding-bottom:12px}
+ #summary{font-size:14px}#controls{margin-top:11px}
+ #text article{padding:24px 0}#text article h3{font-size:21px}
+ #text .intro h2{font-size:25px}#text p{line-height:1.82}
+ #text table{font-size:13px}#text th,#text td{padding:9px 5px}
+ #text .counts :is(th,td){font-size:12px;padding:9px 3px}
+ #below{display:block}#below b{margin-right:8px}
+}
+@media(max-width:374px){
+ header strong,header .links{font-size:11px}header .links{gap:8px}#items button{font-size:12px;padding:6px}
+ #items{margin-top:9px}#panel{padding:12px}#stage{height:273px}
+ .cams button{padding:6px 9px}#text th,#text td{padding:8px 3px;font-size:12px}
+}
+@media(max-width:870px) and (min-height:565px){
+ #stage{position:sticky;top:0;z-index:3;max-height:49svh}
+}
+@media print{#workbench,.head,header,#below,footer,#text .return{display:none}#text{margin:0}#text article{break-inside:avoid}}
+</style>
+</head>
+<body id="top"><main>
+<header><div class="name"><span class="number">CM 04</span><strong>청명역　/　제작 노트</strong></div>
+<div class="links"><a href="index.html">8종 전후 비교 ↗</a><a href="realistic-3d-props.zip" download>스킬 받기 ↓</a></div></header>
+<div class="head"><h1>물건의 안쪽까지</h1><nav id="items" aria-label="관찰할 물건"></nav></div>
+<div id="workbench">
+ <div id="stage">
+  <canvas tabindex="0" aria-label="드래그로 회전, 휠로 확대, 방향키와 더하기 빼기 키로 조작"></canvas>
+  <div id="stageHead"><span id="plate"></span><span id="counter"></span></div>
+  <div id="split" hidden><span>수정 전</span><span>수정 후</span></div>
+  <div id="stageFoot"><span id="help">드래그로 회전 · 휠로 확대 · 우클릭 드래그로 이동</span>
+   <div class="cams"><button id="closeup">가까이</button><button id="rear">뒤쪽</button><button id="whole">전체</button><button id="home">처음 시점</button></div></div>
+  <div id="loading" role="status">모형을 준비하고 있습니다.</div>
+ </div>
+ <aside id="panel">
+  <nav id="steps" aria-label="제작 단계"></nav><div id="term" class="term"></div>
+  <h2 id="heading"></h2><p id="summary"></p>
+  <div id="controls"></div><p id="note" aria-live="polite"></p>
+  <div id="next"><a href="#text">제작 원리 읽기 ↓</a><button id="forward"></button></div>
+ </aside>
+</div>
+<div id="below"><b>관찰 방법</b><span id="how"></span></div>
+<!--TEXT-->
+<footer><a href="#top">분해도로 돌아가기 ↑</a><a href="index.html">3D 비교판 열기</a><a href="../relay/index.html">게임 사진과 성능 기록</a></footer>
+</main>
+<!--TEXTURES-->
+<script>/*APP*/</script>
+</body></html>

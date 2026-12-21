@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>청명역 · 최적화 실험 기록</title>
+<style>/*CSS*/</style>
+</head>
+<body class="journal">
+<header class="bar"><div class="wrap">
+  <a class="brand" href="#top">
+    <svg viewBox="0 0 40 40" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.7" aria-hidden="true"><circle cx="20" cy="20" r="17.8"/><path d="M10 26V17a10 10 0 0 1 20 0v9M11 30l7-10m11 10-7-10M13 26h14M16 16h8"/></svg>
+    청명역 <i></i><span>그래픽 실험실</span>
+  </a>
+  <nav class="nav"><a href="#viewer">전후 비교</a><a id="to-live" href="#live-check" hidden>새 탭 결과</a><a href="#table">측정표</a><a href="#city">창문 떨림</a><a href="#takeaways">적용 순서</a><a class="quiet" href="bench.html" target="_blank" rel="noopener">직접 측정 ↗</a></nav>
+</div></header>
+<main id="top" class="wrap">
+  <section class="cover">
+    <img id="hero-photo" alt="폐쇄된 청명역 승강장의 실제 게임 화면" fetchpriority="high">
+    <div class="covertext">
+      <div class="eyebrow">CHEONGMYEONG　/　FIELD NOTES 01</div>
+      <h1>청명역 최적화 기록</h1>
+      <p id="takehome"></p>
+      <div class="buttons">
+        <a href="bench.html?start=1" target="_blank" rel="noopener" class="primary">새 탭에서 직접 측정 <span>↗</span></a>
+        <a href="#viewer" class="quiet">전후 사진 보기 ↓</a>
+      </div>
+    </div>
+    <span class="photo-by">승강장 · 게임 화면</span>
+  </section>
+  <section id="counts" class="counts" aria-label="측정 규모"></section>
+  <div class="section-head"><h2>먼저 적용해 볼 세 가지</h2><span class="muted text-sm">RTX 5080 · 1920 × 1080 · 16쌍씩</span></div>
+  <div id="picks" class="picks"></div>
+  <section class="chapter" id="viewer">
+    <div class="section-head"><div><div class="eyebrow">01　/　VISUAL CHECK</div><h2>같은 시점의 두 화면</h2></div><a class="primary" id="replay" href="bench.html" target="_blank" rel="noopener">이 조건으로 직접 측정 <span>↗</span></a></div>
+    <div class="device-tabs" id="devices" role="group" aria-label="그래픽 장치와 화질"></div>
+    <div class="pickline">
+      <label>실험<select id="method"></select></label><label>카메라<select id="location"></select></label>
+      <div class="switch"><button id="split" aria-pressed="true">나란히</button><button id="diff" aria-pressed="false">차이 ×6</button><button id="zoom" aria-pressed="false" title="포인터를 옮겨 같은 부분을 확대합니다">확대</button></div>
+    </div>
+    <p id="condition" class="cap"></p>
+    <div class="pair" id="pair">
+      <article class="shot">
+        <div class="glass"><img id="aImage" alt="A 조건의 원본 프레임"><div class="shotlabel"><b>A</b><span id="aLabel">기법 끔</span></div></div>
+        <div class="readout"><div><strong id="aTime"></strong><span> ms / 프레임</span></div><div id="aStats"></div></div>
+      </article>
+      <article class="shot enabled">
+        <div class="glass"><div class="stack"><img id="bImage" alt="B 조건의 원본 프레임"><img alt="" id="reference" hidden></div><div class="shotlabel"><b>B</b><span id="bLabel">기법 켬</span></div></div>
+        <div class="readout"><div><strong id="bTime"></strong><span> ms / 프레임</span></div><div id="bStats"></div></div>
+      </article>
+    </div>
+    <div class="answer" aria-live="polite">
+      <div><small>시간 절감</small><strong id="saving"></strong></div>
+      <div><small>B가 빠른 쌍</small><strong id="wins"></strong></div>
+      <div><small>큰 색 차이 · 최대</small><strong id="changes"></strong></div>
+      <p id="hint"></p>
+    </div>
+    <div class="links"><p id="photo" class="cap"></p><a id="fullA" target="_blank" rel="noopener">A 원본 ↗</a><a id="fullB" target="_blank" rel="noopener">B 원본 ↗</a></div>
+    <div class="analysisline">
+      <figure class="panel spread">
+        <figcaption>실행 순서를 바꿨을 때</figcaption>
+        <div id="chart"></div>
+        <div class="chartkey"><span>● A 먼저</span><span>● B 먼저</span><span>회색 영역은 판단 보류 구간</span></div>
+      </figure>
+      <div class="panel" id="details"></div>
+    </div>
+  </section>
+  <section class="chapter" id="live-check" hidden>
+    <div class="section-head"><div><div class="eyebrow">FOREGROUND　/　CHROME</div><h2>실제로 연 탭에서는 어땠을까?</h2></div><div class="links"><a id="get-live" class="quiet" href="visible-tab.json" download>새 탭 원자료 ↓</a><a id="fresh" class="quiet" href="bench.html?start=1" target="_blank" rel="noopener">같은 조건 다시 실행 ↗</a></div></div>
+    <p class="cap" id="live-caption"></p>
+    <div class="tablebox"><table><thead><tr><th>새 탭의 실험</th><th>A · ms</th><th>B · ms</th><th>시간 절감</th><th>승수</th><th>큰 색 차이</th></tr></thead><tbody id="live-data"></tbody></table></div>
+    <div id="live-pace" class="cadence"></div>
+    <p id="live-observation" class="cap"></p>
+    <p class="caption">첫 장면에서 한 조건씩 실제로 화면에 그렸습니다. 표시된 FPS와 P95는 브라우저 화면 갱신 콜백 사이의 간격으로 계산했습니다. 배포 EXE, 음향과 게임 진행 부하는 이 시험에 포함되지 않습니다.</p>
+    <div id="separate" hidden>
+      <div class="section-head"><h3>한 가지씩 바꿔도 효과가 있었을까?</h3>
+        <div class="links"><a class="quiet" href="visible-methods.json" download>기법별 원자료 ↓</a><a id="retry-methods" class="quiet" href="bench.html?suite=tactics" target="_blank" rel="noopener">기법별로 다시 실행 ↗</a></div>
+      </div>
+      <p id="single-caption" class="cap"></p>
+      <div id="lessons" class="live-lessons"></div>
+      <details id="single-details">
+        <summary>기법별 측정과 대조군 보기</summary>
+        <div class="tablebox"><table><thead><tr><th>실험과 장면</th><th>A · ms</th><th>B · ms</th><th>시간 절감</th><th>승수</th><th>큰 색 차이</th><th>판정</th></tr></thead><tbody id="single-data"></tbody></table></div>
+        <div id="single-pace" class="cadence"></div>
+        <p class="caption" id="single-tip"></p>
+      </details>
+    </div>
+  </section>
+  <section class="chapter" id="table">
+    <div class="section-head"><div><div class="eyebrow">02　/　TEST LOG</div><h2>조건별 측정표</h2></div><div class="links"><a href="measurements.csv" download class="quiet">표 저장 CSV ↓</a><a href="evidence.json" download class="quiet">원자료 JSON ↓</a></div></div>
+    <div class="filters"><label>장치<select id="device"></select></label><label>판정<select id="verdict"><option value="all">전체 결과</option><option value="win">시간 절감</option><option value="cost">시간 증가</option><option value="mixed">판단 보류</option><option value="control">대조군</option></select></label>
+      <label>정렬<select id="sort"><option value="group">실험별</option><option value="delta">절약한 시간순</option><option value="ratio">절감률순</option><option value="quality">화면 차이순</option></select></label><label>검색<input type="search" id="search" placeholder="장면 또는 기법"></label></div>
+    <p id="scope" class="caption"></p>
+    <div class="tablebox list" tabindex="0"><table><thead><tr><th>실험과 장면</th><th>A · ms</th><th>B · ms</th><th>시간 절감</th><th>승수</th><th>큰 색 차이</th><th>판정</th></tr></thead><tbody id="measurements"></tbody></table></div>
+    <p id="footnote" class="caption"></p>
+  </section>
+  <section class="chapter" id="hardware">
+    <div class="section-head"><div><div class="eyebrow">동일한 해상도　/　1280 × 720</div><h2>기기가 달라도 같은 선택일까?</h2></div></div>
+    <p class="cap">같은 720p 고화질과 12프레임 묶음으로 비교한 결과입니다. 각 막대는 해당 장치에서 기법을 켰을 때 절약한 시간의 비율입니다. 행을 누르면 장치별 사진을 확인할 수 있습니다.</p>
+    <div id="compareGPU" class="panel"></div>
+  </section>
+  <section class="chapter" id="focus">
+    <div class="section-head"><div><div class="eyebrow">추가 실험　/　CLOSE-UP</div><h2>배급대의 디테일을 어디까지 지킬까?</h2></div><span class="muted text-sm">Radeon 내장 · 960 × 540 · 성능 모드</span></div>
+    <p id="focus-plan" class="cap"></p>
+    <div class="zone-pick"><div class="zones" id="zones" role="group" aria-label="배급대 확대 위치"></div><select id="focus-view" aria-label="배급대 검증 카메라"></select></div>
+    <div id="focus-photos" class="focus-photos"></div>
+    <p class="answerText" id="focus-outcome"></p>
+    <p class="caption" id="focus-validation"></p>
+    <p class="answerText" id="focus-method"></p>
+    <details id="focus-test">
+      <summary>직접 연 탭과 반복 실험의 비용 비교</summary>
+      <p class="cap" id="focus-rtx"></p>
+      <p class="cap" id="focus-extra"></p>
+      <p class="caption" id="focus-intro"></p>
+      <a class="inline" id="refined-json" href="visible-refined.json" download hidden>배급대 탭 원자료 ↓</a>
+    </details>
+    <div class="buttons"><a class="primary" href="bench.html?refined=1&amp;display=eco&amp;pairs=12&amp;start=1" target="_blank" rel="noopener">B와 D 직접 비교 ↗</a><a class="quiet" href="bench.html?near=1&amp;display=eco&amp;pairs=6&amp;start=1" target="_blank" rel="noopener">B와 C 직접 비교 ↗</a></div>
+  </section>
+  <section class="chapter" id="city">
+    <div class="section-head"><div><div class="eyebrow">03　/　MOTION</div><h2>먼 아파트의 창문이 덜 반짝일까?</h2></div><select id="townDevice" aria-label="원경 실험 장치"></select></div>
+    <p class="cap">옆으로 한 프레임에 22mm씩 이동한 실제 게임 화면입니다. 먼 건물에만 이전 프레임을 다시 투영하는 기능 하나를 바꿨습니다. 재생하거나 한 장씩 넘겨 보세요.</p>
+    <div class="pair town">
+      <article class="shot"><div class="tile"><img alt="원경 보정 끔" id="stripA"><div class="shotlabel"><b>A</b>보정 끔</div></div><div class="readout"><span>밝기 급반전</span><strong id="beforeBlink"></strong></div></article>
+      <article class="shot enabled"><div class="tile"><img alt="원경 보정 켬" id="stripB"><div class="shotlabel"><b>B</b>보정 켬</div></div><div class="readout"><span>밝기 급반전</span><strong id="afterBlink"></strong></div></article>
+    </div>
+    <div class="player"><button id="play" class="quiet">재생 ▶</button><input type="range" min="0" max="40" value="0" id="frame" aria-label="아파트 프레임"><output for="frame" id="frameNumber">1 / 41</output></div>
+    <p class="answerText" id="cityCost"></p>
+    <p class="caption">세 프레임 연속으로 같은 위치의 밝기가 12단계 이상 바뀌었다가 반대로 12단계 이상 움직인 픽셀을 셉니다. 실제 모서리가 지나가도 잡힐 수 있는 대리 지표입니다. 두 장 사이의 변화율과 창틀 경계의 선명도도 함께 비교했습니다.</p>
+  </section>
+  <section id="takeaways" class="chapter">
+    <div class="section-head"><div><div class="eyebrow">04　/　PLAYBOOK</div><h2>다음 게임에 적용할 순서</h2></div><a class="quiet" href="optimization.md" download>개발 노트 저장 ↓</a></div>
+    <div id="steps"></div>
+    <p class="caption">같은 양식을 다음 프로젝트에 복사해서 쓰세요. <a class="inline" href="experiment.md" download>실험 기록 양식 ↓</a>　<a class="inline" href="../craft/index.html#data" target="_blank" rel="noopener">이전 버전과 EXE 측정 근거 ↗</a></p>
+  </section>
+  <section id="proof" class="chapter">
+    <div class="eyebrow">05　/　AUDIT</div><h2>어디까지 확인했나</h2>
+    <div id="checks" class="proof"></div>
+    <details open><summary>측정 절차와 판정 기준</summary>
+      <ul>
+        <li>오프라인 Chrome과 WebGL 2에서 게임의 실제 엔진과 사물을 사용했습니다. 실험 전 원본을 다시 빌드해 배포 파일과 바이트 단위로 비교했습니다. 실험 스위치는 실험판에만 포함됩니다.</li>
+        <li>같은 브라우저의 한 WebGL 장치에서 동일한 카메라 경로와 60Hz 시뮬레이션을 재생합니다. 매 쌍의 순서를 AB와 BA로 교대합니다. 새 브라우저 실행 때마다 장면과 첫 조건의 순서도 바꿉니다.</li>
+        <li>셰이더, 두 구역의 정적 반사 지도, 텍스처를 먼저 준비합니다. 매번 동적 기록을 초기화하고 4프레임을 그린 다음 측정합니다. 한 묶음 앞뒤로만 한 픽셀을 읽어 GPU 완료를 기다립니다. 전체 경과 시간을 묶음의 프레임 수로 나눕니다.</li>
+        <li>시간은 CPU 제출과 GPU 작업, 동기화를 포함한 처리 비용입니다. 로딩, 소리, 입력, 게임 진행, 화면 주사율은 측정에 포함되지 않습니다. 시간의 역수를 게임 FPS로 표시하지 않습니다.</li>
+        <li>A와 B의 시간은 각각 중앙값입니다. 절감률은 각 쌍의 (A−B)÷A를 구해 중앙값을 냅니다. 절약한 ms도 각 쌍의 차이로 계산합니다. 반올림과 중앙값 계산 순서에 따라 화면의 두 시간을 직접 나눈 값과 다를 수 있습니다.</li>
+        <li>판정 경계는 장치별 대조군에서 측정한 절대 차이의 90번째 백분위수와 2% 중 큰 값입니다. 경계 이상이고 75% 이상의 쌍, 두 실행 순서의 중앙값, 모든 독립 실행의 중앙값이 같은 방향일 때만 절감 또는 증가로 분류합니다. 이 경험 규칙은 통계적 유의성을 보장하지 않습니다.</li>
+        <li>이미지는 시간 측정과 별도로 매 실행의 1·2·7·12번째 프레임을 비교합니다. 큰 색 차이는 8비트 RGB 중 하나라도 20을 초과해 바뀐 픽셀의 비율입니다. 표에는 최댓값을, 사진에는 그 시점을 다시 그린 무손실 화면을 씁니다. 다시 그린 화면의 수치도 별도로 표시합니다. 차이가 크다는 이유만으로 품질이 나빠졌다고 단정할 수 없습니다.</li>
+        <li>실험은 장면별 비교입니다. 세부 기법의 효과는 서로 영향을 줍니다. 절감률을 합산하거나 두 장치의 서로 다른 해상도를 직접 비교하지 마세요. 720p 고화질에서는 두 장치의 동일한 22개 조건을 볼 수 있습니다.</li>
+      </ul>
+    </details>
+  </section>
+  <footer>청명역 · 두 번의 불빛 <span>오프라인 A/B 실험 기록</span><a class="inline" href="manifest.json">검증 목록</a><a href="#top">맨 위로 ↑</a></footer>
+</main>
+<script type="application/json" id="evidence">/*DATA*/</script>
+<script>/*APP*/</script>
+</body></html>

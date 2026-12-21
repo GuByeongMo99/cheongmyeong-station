@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>청명역 · 소품 도감</title>
+<style>
+:root{font:16px/1.53 "Pretendard","Malgun Gothic",sans-serif;color-scheme:dark;color:#f3eee5;background:#111615;--bg:#111615;--ink:#f3eee5;--dim:#a6b4ad;--line:#33403b;--mint:#9ce2ca;--brass:#ecbf7c;--mono:ui-monospace,Consolas,monospace;--pad:clamp(15px,2.3vw,44px)}
+*{box-sizing:border-box}body,h1,h2,p,dd,dl{margin:0}body{word-break:keep-all;overflow-wrap:anywhere;max-width:2280px;margin-inline:auto}
+button,input,select,a{font:inherit;color:inherit;touch-action:manipulation}a{text-decoration:none}button,a,select{cursor:pointer}
+button{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:none;border:1px solid transparent;padding:7px 12px;border-radius:5px;color:#c5d0ca}
+button:hover,a:hover{color:white}button:hover{background:#25302c}
+button[aria-pressed=true]{color:var(--mint);background:#293e36}button:disabled{cursor:default;opacity:.47}
+:focus-visible{outline:2px solid var(--brass);outline-offset:2px}svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linejoin:round;stroke-linecap:round;flex:none}
+header,header a,nav,section,.tool,.switch,.head,.tags,.legend,.actions,.count,.facts>div{display:flex;align-items:center}
+header{height:70px;padding:0 var(--pad);border-bottom:1px solid var(--line);justify-content:space-between;gap:14px}
+header a{gap:9px}.brand{font-size:21px;letter-spacing:-.055em;font-weight:750}.brand svg{width:31px;height:31px;color:var(--mint)}.brand span{height:21px;width:1px;background:#496054;margin:0 4px}
+nav{gap:21px;font-size:14px;color:#c5d4cd}nav a:last-child{color:var(--mint)}nav svg{width:17px}
+main{display:grid;grid-template-columns:clamp(236px,20vw,298px) minmax(0,1fr);height:calc(100vh - 70px);height:calc(100dvh - 70px);min-height:652px}
+aside{display:flex;flex-direction:column;padding:23px 14px 0;border-right:1px solid var(--line);min-height:0;background:#141a18}
+.search{padding:0 5px}.count{justify-content:space-between;margin-bottom:13px}.count strong{font-size:16px}.count small{font:14px var(--mono);color:var(--mint)}
+input,select{border:1px solid var(--line);border-radius:6px;padding:10px 12px;background:#0e1412;width:100%;font-size:14px;margin-bottom:6px}
+input::placeholder{color:#99a6a0}option{font-size:14px}.small{display:none}
+#list{overflow:auto;min-height:0;padding:0 6px 22px 0;scrollbar-width:thin;scrollbar-color:#43544e transparent}
+#list h2{font-size:13px;font-weight:650;color:var(--mint);padding:20px 12px 8px}
+#list h2 small{font:12px var(--mono);margin-left:9px;color:#839a90}
+#list button{display:flex;width:100%;justify-content:flex-start;text-align:left;gap:9px;font-size:14px;padding:8px 9px}
+#list button span{font:12px var(--mono);color:#768882;font-variant-numeric:tabular-nums}
+#list [aria-current=true]{color:var(--ink);font-weight:700;background:#273730;border-color:#345444}#list [aria-current=true] span{color:var(--mint)}
+#list p{padding:20px 8px;font-size:14px;color:#abc4bb}
+article{min-width:0;display:flex;flex-direction:column;padding:22px var(--pad) 18px;gap:15px}
+.head,.tool,.legend,.tags{justify-content:space-between;gap:14px}
+.tags{justify-content:flex-start;color:var(--mint);font-size:13px;font-weight:650;letter-spacing:.025em;gap:10px}
+#num{font:13px var(--mono);color:#9db2a9}
+h1{font-size:clamp(22px,2.1vw,36px);letter-spacing:-.056em;line-height:1.24;margin-top:4px}
+.actions,.switch{gap:3px}.switch{font-size:14px;border:1px solid var(--line);border-radius:7px;background:#0c110f;padding:3px;white-space:nowrap}
+.icon{padding:10px;border-color:var(--line);background:#18201d;flex:none}
+.photo{color:var(--mint);margin-right:16px;font-weight:600;font-size:14px;display:flex;gap:8px;align-items:center}.photo svg{width:17px}
+#viewer{position:relative;overflow:hidden;flex:1;min-height:295px;border-radius:7px;border:1px solid #37423c;background:#242a29}
+#viewer:fullscreen{width:100%;height:100%;border-radius:0}
+.back{display:flex;position:absolute;inset:0}.bg{height:100%;flex:1;background:radial-gradient(ellipse at 50% 48%,#535854 0,#343938 54%,#1c2422 100%)}
+.bg+.bg{display:none}.twice .bg+.bg{display:block;border-left:2px solid #131b19}
+canvas{display:block;position:absolute;width:100%;height:100%;inset:0;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}.float,.labels{position:absolute;display:flex;gap:6px}
+.float{bottom:13px;right:13px}.float button{background:#121816e8;border-color:#5d6c655e;padding:9px;color:#eef3ee}
+.float button:hover{background:#283c35}.float button[aria-pressed=true]{background:#345845;color:white}
+.labels{top:14px;left:14px;pointer-events:none;align-items:center;font-size:13px;letter-spacing:.01em;color:#d7e2d9;background:#111815e8;padding:5px 10px;border-radius:4px}
+#leftLabel{display:none;color:var(--brass)}#chosen{color:var(--mint)}.twice #leftLabel{display:flex}.twice #chosen{left:calc(50% + 14px)}
+#status{display:grid;place-items:center;position:absolute;inset:0;background:#182421;color:var(--mint);text-align:center;padding:16px;font-size:15px}#status[hidden]{display:none}
+.tool .actions{gap:6px}.tool{flex-wrap:wrap;gap:9px}.tool .icon{padding:10px}.tool .icon span{font-size:14px}
+.facts{display:grid;grid-template-columns:1.35fr 1fr minmax(115px,.9fr) 1fr;gap:12px;padding-bottom:13px;border-bottom:1px solid var(--line)}
+.facts>div{display:block}.facts dt{color:#acbbb5;font-size:13px}.facts dd{font:clamp(16px,1.2vw,22px)/1.55 var(--mono);color:#f3f4ed;letter-spacing:-.04em}
+.facts dd small{font:13px "Malgun Gothic",sans-serif;margin-left:3px}
+#count{color:var(--mint)}.legend{align-items:flex-start;color:var(--dim);font-size:13px;line-height:1.6}#about{color:#c6d3cc;max-width:67%}.legend span{white-space:nowrap}
+#note{max-width:100%;line-height:1.55;font-size:13px;color:#aab8b3}
+@media(max-width:1180px){
+  article{gap:12px;padding-block:16px}.switch button{padding-inline:9px}.tool .icon{padding:9px}.tool .icon span{display:none}
+  .facts{gap:9px;grid-template-columns:1.39fr 1fr .94fr 1fr}.legend{font-size:12px}.actions .photo{margin-right:8px}
+}
+@media(max-width:1000px){
+  header{height:58px}.brand{font-size:18px}.brand svg{width:26px;height:26px}nav{gap:14px}
+  main{display:flex;flex-direction:column;min-height:710px;height:calc(100dvh - 58px)}
+  #list,.count{display:none}aside{padding:10px var(--pad) 0;flex:none;background:none;border:none}
+  .search{display:grid;grid-template-columns:.85fr 1.45fr;gap:8px;padding:0}.search input{display:none}.search select{min-width:0;max-width:100%;margin-bottom:0;padding:8px}
+  .small{display:block}article{flex:1}.facts dd{font-size:15px}
+}
+@media(max-width:723px){
+  main{min-height:730px}nav{font-size:13px}nav a:last-child{display:none}
+  .tags{font-size:12px}h1{font-size:21px}.icon{padding:7px}.actions .photo{font-size:13px;gap:4px}.switch{font-size:13px}
+  .tool{gap:7px}.tool .switch{flex:auto;justify-content:space-around;min-width:0}.switch button{flex:1;padding:7px}.tool .actions{flex:1 0 max-content}
+  #side{flex:auto}.tool .icon{padding:8px}.tool .icon span{display:inline}
+  .facts{grid-template-columns:1.4fr .95fr;row-gap:6px;padding-bottom:9px}.facts dt{font-size:12px}.legend{display:block}
+  .legend span{display:none}#about{max-width:none}#note{font-size:12px}#viewer{min-height:258px}
+  .float{bottom:8px;right:8px;gap:5px}.float button{padding:8px}.labels{top:9px;left:10px;font-size:11px}.twice #chosen{left:calc(50% + 9px)}
+}
+@media(max-width:500px){
+  .actions .photo svg,nav svg{display:none}header{height:53px}.brand{font-size:17px}.tags{gap:5px}.head{gap:7px}.icon svg{width:17px;height:17px}
+  .brand span{margin-inline:0}.search{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}.tool .actions{gap:4px}.tool .icon{padding:8px}
+  #surface{width:100%}.switch button{padding:6px 7px}.tool .icon span{font-size:12px}.tool .actions .icon span{display:none}.tool .actions{flex:none}.tool .actions button{min-width:36px}.switch{font-size:12px}
+  .photo{font-size:12px!important}.facts dd{font-size:14px}.facts dd small{font-size:12px}
+  article{gap:10px;padding-block:11px}main{height:calc(100dvh - 53px);min-height:683px}
+}
+@media(max-width:365px){.switch button{padding:5px}.brand{gap:6px}h1{font-size:19px}.float button{padding:6px}}
+</style>
+<body>
+<header>
+ <a href="index.html" class="brand"><svg viewBox="0 0 32 32"><path d="M16 2 29 9.5v13L16 30 3 22.5v-13ZM3 9.5l13 7.4 13-7.4M16 17v13M9 6l13 7.5"/></svg>청명역 <span></span>소품 도감</a>
+ <nav><a href="index.html">전후 비교 <svg viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a><a href="../../index.html#free" target="_blank" rel="noopener">자유 탐색 <svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a></nav>
+</header>
+<main>
+ <aside>
+  <div class="search">
+   <div class="count"><strong>소품과 설비</strong><small id="matches"></small></div>
+   <input type="search" placeholder="이름이나 장소 검색" id="find" aria-label="소품 이름이나 장소 검색" autocomplete="off">
+   <select id="area" aria-label="장소 선택"></select>
+   <select id="selector" class="small" aria-label="소품 선택"></select>
+  </div>
+  <div id="list"></div>
+ </aside>
+ <article>
+  <div class="head">
+   <div><div class="tags"><span id="section"></span><span id="num"></span></div><h1 id="title" aria-live="polite">모형을 여는 중</h1></div>
+   <div class="actions">
+    <a id="photo" href="index.html" class="photo">주변 사진<svg viewBox="0 0 24 24"><path d="M4 8h4l2-3h5l2 3h4v12H4z"/><circle cx="12.5" cy="13.5" r="3.5"/></svg></a>
+    <button class="icon" id="prev" aria-label="이전 소품" title="이전 소품"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+    <button class="icon" id="next" aria-label="다음 소품" title="다음 소품"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+   </div>
+  </div>
+  <div id="viewer">
+   <div class="back"><div class="bg"></div><div class="bg"></div></div>
+   <canvas id="canvas" tabindex="0" aria-label="드래그로 회전하고 휠이나 두 손가락으로 확대하는 3D 모형"></canvas>
+   <div class="labels" id="leftLabel">근접</div><div id="chosen" class="labels">근접</div>
+   <div class="float">
+    <button id="spin" aria-label="자동 회전" title="자동 회전" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 8q-2 1-2 4c0 7 20 7 20 0 0-4-7-6-13-5M12 4 9 7l3 3"/></svg></button>
+    <button id="out" aria-label="축소" title="축소"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+    <button id="in" aria-label="확대" title="확대"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+    <button id="reset" aria-label="시점 복원" title="시점 복원 · 0"><svg viewBox="0 0 24 24"><path d="M5 9a8 8 0 1 1-.25 6M5 3v6h6"/></svg></button>
+    <button id="full" aria-label="전체 화면" title="전체 화면"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M4 15v5h5M15 4h5v5M15 20h5v-5"/></svg></button>
+   </div>
+   <div id="status" role="status">3D 모형과 표면을 준비하고 있습니다.</div>
+  </div>
+  <div class="tool">
+   <div id="surface" class="switch" role="group" aria-label="표면">
+    <button aria-pressed="true">재질</button><button>회색 모형</button><button>접촉 그늘</button><button>삼각형</button>
+   </div>
+   <div id="tiers" class="switch" role="group" aria-label="거리별 모형"><button aria-pressed="true">근접</button><button>중간</button><button>원경</button><button>최원경</button></div>
+   <div class="actions">
+    <button id="side" class="icon" title="근접 모형과 나란히 비교" aria-label="근접 모형과 나란히 비교" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M12 4v16"/></svg><span>나란히</span></button>
+    <button id="light" class="icon" title="저녁 조명 전환" aria-label="저녁 조명 전환" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M2 12h3m14 0h3M12 2v3m0 14v3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg><span>저녁빛</span></button>
+   </div>
+  </div>
+  <dl class="facts">
+   <div><dt>가로 × 높이 × 깊이</dt><dd id="size"></dd></div>
+   <div><dt>삼각형 수</dt><dd id="count"></dd></div>
+   <div><dt>근접 모형 대비</dt><dd id="ratio"></dd></div>
+   <div><dt>공유 정점 속성</dt><dd id="bytes"></dd></div>
+  </dl>
+  <div class="legend"><p id="about"></p><span>드래그로 회전 · 휠로 확대 · 오른쪽 버튼으로 이동</span></div>
+  <p id="note">게임 속 부품을 분리해 작업 조명 아래 놓았습니다. 치수는 배치 전 모형 기준이며, 거리별 차이를 보려고 같은 크기로 표시합니다.</p>
+ </article>
+</main>
+<!--TEXTURES-->
+<script>/*APP*/</script>
+</body>
+</html>

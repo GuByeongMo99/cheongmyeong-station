@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>청명역 · 두 번의 불빛</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<canvas id="scene" aria-label="청명역에서 강변까지, 1인칭으로 걷기"></canvas>
+<div id="loading" role="status"><div><b>청명역</b><span>두 번의 불빛</span><small id="phase">승강장을 여는 중</small></div></div>
+<!--GAME-->
+<div id="rate" hidden aria-label="프레임 속도"><div><b id="rate-number">…</b> FPS<span id="frame-ms">측정 중</span></div><small id="pixels"></small></div>
+<header class="panel">
+  <i></i><b>청명역</b><span>한낮</span>
+</header>
+<nav aria-label="화면 조작">
+  <button id="bounce" class="panel" aria-pressed="true" aria-label="튕긴 빛" aria-keyshortcuts="g" title="튕긴 빛 켜고 끄기 (G)">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20h20M3 5l8 12 9-13m-7 1 7-1 .5 7"/></svg>
+    <span>튕긴 빛</span><b id="bounce-state">켬</b><kbd>G</kbd>
+  </button>
+  <button id="compare" class="panel" aria-label="장면 비교" aria-expanded="false" aria-controls="lights" title="장면 비교">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M4.9 4.9 7 7m10 10 2.1 2.1m0-14.2L17 7M7 17l-2.1 2.1"/></svg>
+    <span>장면 비교</span>
+  </button>
+  <button id="torch" class="panel" aria-label="손전등" aria-pressed="false" title="손전등 F">
+    <svg viewBox="0 0 24 24"><path d="m5 2 1 5 3 4v10h6V11l3-4 1-5zM6 7h12m-6 6v2"/></svg><span>손전등</span><kbd>F</kbd>
+  </button>
+  <button id="sound" class="panel" aria-label="소리" aria-pressed="false" title="소리 M" aria-keyshortcuts="m">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9z"/><path class="silent" d="m17 10 5 5m0-5-5 5"/><path class="heard" d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg><span>소리</span><kbd>M</kbd>
+  </button>
+  <button id="graphics" class="panel" aria-label="화면 품질과 성능" aria-expanded="false" aria-controls="video" title="화면 품질과 성능 (F2 · F3 · F8)">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="3" width="19" height="14" rx="2"/><path d="M8 21h8m-4-4v4M6 12l3-3 3 3 5-5"/></svg>
+  </button>
+  <button id="help" class="panel" aria-label="조작법" aria-expanded="false" title="조작법 ?">?</button>
+</nav>
+<aside id="video" class="panel" aria-label="화면 품질과 성능" hidden>
+    <div class="summary"><strong>화면 품질 <kbd>F2</kbd></strong><span id="size"></span></div>
+    <div id="quality" role="group" aria-label="화면 품질">
+      <button>기본</button><button>고화질</button><button>성능</button>
+    </div>
+    <p id="raster"></p>
+    <button id="meter-button" type="button" aria-pressed="false" aria-keyshortcuts="F3">프레임 표시 <kbd>F3</kbd></button>
+    <button id="bench-button" type="button" aria-keyshortcuts="F8">64초 성능 측정 <kbd>F8</kbd></button>
+    <p id="bench-description">승강장부터 열차까지 자동으로 왕복합니다. Esc로 중지할 수 있습니다.</p>
+</aside>
+<aside id="lights" class="panel" aria-label="장면 비교" hidden>
+  <div class="summary"><strong>장면 비교</strong><span>밝기 고정</span></div>
+  <div id="lens" role="group" aria-label="확대 배율" aria-keyshortcuts="z">
+    <button data-zoom="1" aria-pressed="true">기본 시야</button>
+    <button data-zoom="1.5" aria-pressed="false">1.5배</button>
+    <button data-zoom="4" aria-pressed="false">4배</button>
+  </div>
+  <div id="finishes" role="group" aria-label="표면 표시"></div>
+  <div id="effects"></div>
+  <div id="switches"></div>
+  <button id="all">완성 화면으로 <kbd>0</kbd></button>
+  <p id="layer-help">햇빛, 하늘빛, 튕긴 빛을 하나씩 보려면 L을 누르세요.</p>
+</aside>
+<aside id="guide" class="panel" hidden>
+  <strong>둘러보기</strong>
+  <p>클릭 후 마우스로 주위를 둘러보세요. 마우스를 놓으려면 Esc를 누르세요.</p>
+  <div id="here">
+    <button id="copy-view" aria-keyshortcuts="p">현재 위치와 시선 복사 <kbd>P</kbd></button>
+    <div id="bearing"></div>
+    <div id="copy-state" role="status"></div>
+    <input id="manual-copy" aria-label="현재 위치와 시선" type="text" readonly hidden>
+  </div>
+  <dl>
+    <dt>화면 품질</dt><dd>F2</dd><dt>프레임 표시</dt><dd>F3</dd><dt>64초 성능 측정</dt><dd>F8</dd><dt>전체 화면</dt><dd>F11</dd>
+    <dt>이동</dt><dd>W A S D</dd><dt>좌우 둘러보기</dt><dd>Q · E</dd><dt>달리기</dt><dd>Shift</dd><dt>몸 낮추기</dt><dd>C</dd>
+    <dt>처음 화면 · 수첩</dt><dd>Tab</dd><dt>강변 · 출구</dt><dd>I · O</dd><dt>임시 구호소</dt><dd>X</dd><dt>자리 이동</dt><dd>1 – 9</dd><dt>형광등 · 철근</dt><dd>[ · ]</dd><dt>터널 · 배전함</dt><dd>N · U</dd><dt>침수 선로 · 열차</dt><dd>K · Y</dd><dt>확대 배율 바꾸기</dt><dd>Z</dd><dt>손전등 · 소리</dt><dd>F · M</dd>
+    <dt>1인칭 · 3인칭</dt><dd>F4 · 휠 클릭</dd><dt>반사 · 물기</dt><dd>R · V</dd><dt>잔해와 식물</dt><dd>J</dd><dt>회색 모형</dt><dd>B</dd>
+    <dt>기본색과 요철</dt><dd>T</dd><dt>튕긴 빛</dt><dd>G</dd><dt>빛 한 가지씩</dt><dd>L</dd>
+    <dt>완성 화면</dt><dd>0</dd><dt>안내 숨기기</dt><dd>H</dd>
+  </dl>
+  <p>승강장 끝의 좁은 계단을 내려가 오른쪽으로 돌면 터널로 이어집니다. 왼쪽 아래 위치 메뉴에서 터널 안쪽으로 바로 갈 수도 있습니다.</p><p>장면 비교에서 1.5배나 4배로 확대해 보세요.</p>
+</aside>
+<section id="jump">
+  <div id="places" class="panel" hidden></div>
+  <button class="panel" id="location" aria-expanded="false" aria-controls="places">
+    <svg viewBox="0 0 24 24"><path d="M19 10c0 4-4 8-7 11-3-3-7-7-7-11a7 7 0 1 1 14 0"/><circle cx="12" cy="10" r="2.3"/></svg>
+    <span id="place">기준 자리</span>
+    <svg viewBox="0 0 24 24" style="width:15px"><path d="m6 15 6-6 6 6"/></svg>
+  </button>
+</section>
+<output id="feedback" aria-live="polite" hidden></output>
+<div id="tip" class="panel"></div>
+<div id="pad"><div></div></div>
+<button class="panel" id="duck">낮추기</button>
+<section id="measuring" hidden aria-label="프레임 측정 중">
+  <div><b id="bench-scene"></b><span id="bench-speed"></span><small id="bench-time"></small>
+  <button type="button" id="bench-stop" aria-label="측정 중지">중지 <kbd>Esc</kbd></button></div>
+  <i id="bench-progress"></i>
+</section>
+<dialog id="bench-results" aria-labelledby="test-title">
+  <div class="bench-head"><b id="test-title">청명역 성능 측정</b><span id="bench-info"></span></div>
+  <div id="bench-summary">
+    <div>평균 FPS<b id="avg-fps"></b></div>
+    <div>하위 1% FPS<b id="slow-fps"></b></div>
+    <div>50 ms 초과 횟수<b id="hitch-count"></b></div>
+  </div>
+  <table><thead><tr><th>구간</th><th>평균</th><th>하위 1%</th><th>50 ms 초과</th></tr></thead><tbody id="bench-areas"></tbody></table>
+  <small id="bench-gpu"></small><small id="bench-foot"></small>
+  <p>화면을 그린 간격으로 계산했습니다. 하위 1%는 가장 느린 프레임들의 평균 시간을 FPS로 환산한 값입니다.</p>
+  <footer><button id="bench-again">다시 측정 <kbd>F8</kbd></button><button id="bench-exit" autofocus>돌아가기</button></footer>
+</dialog>
+<!--ASSETS-->
+<script>/*APP*/</script>
+</body></html>

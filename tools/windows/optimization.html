@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>청명역 0.6.0 · 손전등과 반사 최적화</title>
+<style>/*REPORT_CSS*/</style>
+</head>
+<body>
+<header><div class="wrap brand"><div><b>4107</b> 청명역 <span>CHEONGMYEONG</span></div>
+<div class="version">WINDOWS x64 &nbsp; / &nbsp; 0.6.0</div></div></header>
+<main class="wrap">
+<article class="hero">
+ <div class="eyebrow">터널 렌더링 &nbsp; / &nbsp; 0.5.0 → 0.6.0</div>
+ <h1>손전등과 물 반사<br>최적화 전후</h1>
+ <p id="intro"></p>
+ <div class="actions"><a class="btn main" href="../../Cheongmyeong.exe" download>EXE 받기 &nbsp; ↓</a><a class="btn" href="Cheongmyeong-Windows-x64.zip" download>압축본 및 안내서</a></div>
+ <div class="support">Windows x64 · WebView2 필요 · 서명 전 시험판</div>
+</article>
+<nav><a href="#play">실행 결과</a><a href="#cost">GPU 시간</a><a href="#image">화질 비교</a><a href="#test">안정성</a></nav>
+<section id="play">
+ <div class="serial">01 &nbsp; / &nbsp; WINDOWS EXE</div>
+ <h2>64초 동안 같은 길을 걸었습니다</h2>
+ <p>승강장부터 계단과 침수 터널을 지나 4107호 옆문까지 왕복했습니다. 36~44초에는 손전등을 켰습니다. 두 파일에서 같은 화질과 창 크기를 사용했습니다.</p>
+ <div id="modes" class="tabs" role="group" aria-label="측정 조건"></div>
+ <div id="env" class="tape"></div>
+ <div id="indicators" class="numbers"></div>
+ <div class="split"><h3>구간별 평균 FPS</h3><div class="legend"><span>이전</span><span>최적화</span></div></div>
+ <div id="course" class="rows"></div>
+ <p id="route-note" class="callout" aria-live="polite"></p>
+ <details open><summary>평균과 가장 느린 구간 비교</summary><div id="detail"></div></details>
+ <details id="trace"><summary>기본 창에서 실제로 표시된 64초의 흐름</summary>
+ <div class="split"><h3>초당 표시 FPS</h3><div class="legend"><span>이전</span><span>최적화</span></div></div>
+ <div class="trace-graph"><div id="scales" aria-hidden="true"></div><svg id="plot" viewBox="0 0 960 200" preserveAspectRatio="none" role="img" aria-label="1초씩 나눠 집계한 실제 표시 FPS"></svg>
+ <input type="range" min="0" max="63" id="at" value="40" aria-label="1초 구간 선택"></div>
+ <div class="ticks"><span>0초</span><span>16초</span><span>32초</span><span>48초</span><span>64초</span></div>
+ <div class="readout" id="time-sample" aria-live="polite"></div>
+ <p id="trace-note"></p><small>주황색 띠가 손전등을 켠 8초입니다. 그래프 위를 누르거나 좌우 키로 1초씩 이동할 수 있습니다. 제출 시각으로 구간을 나눠 표시까지의 지연만큼 경계가 어긋날 수 있습니다.</small>
+ </details>
+ <details id="rain" hidden><summary>4K 재측정과 침수 터널의 여섯 시점</summary><p id="rerun"></p><div id="twice"></div><h3>이동 중 한 장당 GPU 시간</h3><p id="moving-note"></p><div id="moving-data"></div><h3>침수 구간의 같은 지점에서 시선만 돌렸을 때</h3><div id="water-gpu"></div><small>침수 터널은 코스 30~36초에 해당합니다. 아래쪽 표는 매초 중간 위치에서 손전등을 끄고 같은 각도로 둘러본 별도 GPU 검사입니다. 이 시간은 F8의 FPS와 측정 방식이 다릅니다.</small></details>
+ <small>평균 FPS는 전체 프레임 수를 걸린 시간으로 나눈 값입니다. 하위 1% FPS는 가장 느린 1% 프레임의 평균 간격을 초당 프레임으로 환산했습니다. 이 값도 높을수록 좋습니다. 50ms 초과 횟수는 한 장에 0.05초보다 오래 걸린 횟수입니다.</small>
+</section>
+<section id="cost">
+ <div class="serial">02 &nbsp; / &nbsp; GPU</div>
+ <h2>어디서 시간을 아꼈을까</h2>
+ <p>이 장에서는 GPU가 화면 한 장을 그리는 시간을 봅니다. 막대가 짧을수록 가볍습니다. 모니터의 주사율과 관계없이 장면별로 효과를 확인할 수 있습니다.</p>
+ <div class="tabs" id="devices" role="group" aria-label="그래픽 장치와 해상도"></div>
+ <div class="split"><h3>한 장에 걸린 시간 <em>ms</em></h3><div class="legend"><span>이전</span><span>최적화</span></div></div>
+ <div id="milliseconds" class="rows cost"></div>
+ <p id="cost-note" class="callout"></p>
+ <details><summary>측정 순서와 8회 반복 결과</summary><p id="procedure"></p><div id="rounds"></div></details>
+ <div class="mechanisms">
+ <div><b>손전등</b><p>그림자에 쓸 깊이는 전체를 기록합니다. 반사광의 색을 읽는 16곳과 주변만 정밀하게 계산합니다. 구멍 난 의자와 잎사귀의 빈틈은 유지합니다.</p></div>
+ <div><b>물과 금속</b><p>물 표면이 시야 밖이면 반사 카메라를 건너뜁니다. 배경이 같을 때는 직전 반사를 재사용하고 물결과 물방울은 계속 그립니다. 금속에는 실제로 기여하는 반사만 읽습니다.</p></div>
+ <div><b>보이지 않는 면</b><p>먼저 불투명한 면까지의 거리를 그려 뒤에 가려진 부분의 계산을 줄입니다. 위치와 법선, 표면 속성이 모두 같은 정점은 공유합니다.</p></div>
+ </div>
+</section>
+<section id="image">
+ <div class="serial">03 &nbsp; / &nbsp; IMAGE QUALITY</div>
+ <h2>같은 구도를 겹쳐 봅니다</h2>
+ <p>화질과 장소를 선택한 뒤 사진에서 드래그하거나 화살표 키로 경계선을 옮겨 보세요. 왼쪽이 이전판이고 오른쪽이 최적화 버전입니다.</p>
+ <div class="tabs" id="photoMode" role="group" aria-label="사진 화질"></div>
+ <div class="tabs" id="views" role="group" aria-label="화면 선택"></div>
+ <div class="compare" id="wipe">
+ <img id="after" alt="최적화 화면" width="1920" height="1080">
+ <img id="before" alt="이전 화면" width="1920" height="1080">
+ <span class="flag left">0.5.0</span><span class="flag right">0.6.0</span>
+ <div id="line"></div><input type="range" id="slider" min="0" max="100" value="50" aria-label="이전 화면의 비율">
+ </div>
+ <div class="split caption"><span id="cap" aria-live="polite"></span><div><a id="oldFile" target="_blank" rel="noopener">이전 확대 ↗</a><a id="newFile" target="_blank" rel="noopener">현재 확대 ↗</a></div></div>
+ <div id="qa-images"></div>
+ <p id="pixel-note" class="callout"></p>
+ <small>사진은 미리보기용 JPEG입니다. 수치는 압축하기 전에 카메라, 조명과 시간을 맞춰 읽은 8비트 RGB 값으로 계산했습니다. 표의 차이는 한 픽셀에서 가장 많이 변한 채널을 기준으로 합니다. 표본 밖의 모든 위치까지 보장하지는 않습니다.</small>
+</section>
+<section id="test">
+ <div class="serial">04 &nbsp; / &nbsp; VALIDATION</div>
+ <h2>반복 실행과 복원 검사</h2>
+ <p id="repeat"></p><div id="checks" class="list"></div>
+ <details><summary>반복 구간별 내부 FPS와 렌더링 자원</summary><div id="soak"></div><small>이 검사에서는 게임의 같은 이동 경로를 자동으로 반복합니다. 창을 표시해 재는 모니터 출력 수치와 구분합니다. 자원 수는 각 회차를 마칠 때 렌더러에 남아 있던 개수입니다.</small></details>
+ <h3>시험 환경과 범위</h3><p id="spec"></p><p id="background" class="callout"></p>
+ <details id="extra"><summary>그래픽카드의 다른 부하와 초기 주행 기록</summary><p>청명역과 비교 도구가 실행되지 않는 동안 RTX 전체 사용률을 1초 간격으로 8회씩 기록했습니다. 다른 프로그램은 중지하지 않았습니다. 이 값은 게임 성능 측정값에서 빼지 않았습니다.</p><div id="idle-table"></div><div id="early-tests"></div></details>
+ <p>이번 비교는 한 PC의 탐험 데모에 한정됩니다. 다른 그래픽카드에서의 최저 사양이나 오픈월드 전체 성능은 아직 확인하지 않았습니다. 창 가림, 백그라운드 부하와 드라이버에 따라 게임 안의 수치와 실제 표시 간격이 달라질 수 있습니다.</p>
+ <p><strong>직접 확인하려면</strong> F2로 화질을 맞추고 F3으로 내부 해상도를 확인한 뒤 F8을 누르세요. F로 손전등, K로 침수 선로, Y로 열차 앞을 확인할 수 있습니다.</p>
+ <div class="sources"><a href="measurements.json" download>측정값 JSON</a><a href="intervals.json.gz" download>프레임 간격 원자료</a><a href="tests.tap" download>자동 검사 로그</a><a href="../../tools/windows/BENCHMARK.md">재현 절차</a><a href="../performance/index.html">이전판 기록</a></div>
+ <details><summary>파일 무결성 · SHA-256</summary><div class="hash" id="hash"></div></details>
+</section>
+<footer><span>청명역 &nbsp; / &nbsp; 2026.12.20</span><a href="../../index.html#tunnel">터널에서 시작하기 ↗</a></footer>
+</main>
+<script id="data" type="application/json">/*DATA*/</script>
+<script>/*REPORT_JS*/</script>
+</body>
+</html>

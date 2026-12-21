@@ -1,0 +1,39 @@
+#windows{scroll-margin-top:12px}
+#pulseControls{display:flex;align-items:center;gap:12px;margin-top:12px;color:var(--dim);font-size:14px;line-height:1.55}
+#walkMarks{font-size:14px;flex:none;color:#f1efdf}
+#walkMarks span{width:9px;height:9px;display:block;background:#ff9635;border-radius:2px;box-shadow:0 0 0 1px #0004}
+#walkMarks[aria-pressed=true]{color:#ffd2a6;background:#352118;border-color:#ff9635}
+#windowPair[data-highlight=true] b{color:#ffb36b}
+#windowPair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px auto 0;max-width:1662px}
+#windowPair figcaption{display:flex;justify-content:flex-start;align-items:center;gap:12px;padding-bottom:8px;font-weight:600;font-size:14px}
+#windowPair b{font:15px var(--mono);align-self:center}
+#windowPair figure+figure figcaption,#walkPulse strong{color:var(--sea)}
+#windowPair figure>div{position:relative;height:229px;background:#0f1513;overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none}
+#windowPair canvas{position:absolute;image-rendering:pixelated;display:block;visibility:hidden}
+#windowPair[aria-busy=false] canvas{visibility:visible}
+#windowPair figure>div:active{cursor:grabbing}
+#windowPair[aria-busy=true] figure>div{cursor:wait}
+.walkRail{display:flex;gap:18px;align-items:center;max-width:1662px;margin:12px auto 2px}
+#walkSlider{width:100%;min-width:0;flex:1;height:36px;margin:0;accent-color:var(--sea);cursor:pointer;touch-action:pan-y}
+#walkFrame{font:14px var(--mono);white-space:nowrap;color:var(--dim)}
+#walkPlay{min-width:88px;justify-content:center}
+#walkZoom[aria-pressed=true]{color:var(--sea);border-color:var(--sea)}
+#film #windows p{max-width:none;font-size:14px;margin-top:8px}
+#walkPulse{border-top:1px solid var(--line);padding-top:11px}
+#desc a{white-space:nowrap;margin-left:7px}
+@media(max-width:860px){
+ #pulseControls{align-items:start;flex-direction:column;gap:5px;font-size:13px}
+ .walkRail{flex-wrap:wrap;gap:6px;justify-content:space-between}
+ #walkSlider{flex:0 0 100%;order:-1}
+ #walkFrame{font-size:13px}
+ .walkRail .actions{gap:5px}
+ #walkPlay,#walkZoom{font-size:13px;min-width:66px;padding:7px 6px}
+ #windowPair{gap:10px}
+ #windowPair figcaption{gap:7px}
+ #windowPair figcaption,#windowPair b{font-size:13px}
+}
+@media(max-width:460px){
+ #walkFrame{order:-2;width:100%;margin-top:3px}
+ .walkRail{margin-top:8px}
+ #windowPair figcaption{font-size:12px}
+}

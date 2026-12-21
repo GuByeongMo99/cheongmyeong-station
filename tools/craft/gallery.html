@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>청명역 · 두 번의 불빛 | 0.8.0 전후 비교</title>
+<style>
+:root{--ink:#eeeae0;--dim:#b4bdb6;--muted:#939f9c;--bg:#111615;--panel:#18201e;--line:#333c38;--sea:#89d7bf;--brass:#edc480;--mono:ui-monospace,Consolas,monospace;--side:clamp(17px,3.25vw,72px);font:16px/1.55 "Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif;color:var(--ink);background:var(--bg);color-scheme:dark}
+*{box-sizing:border-box}body,figure,h1,h2,h3,p{margin:0}body{word-break:keep-all;overflow-wrap:anywhere}
+button,a,input,summary{font:inherit;color:inherit;touch-action:manipulation}button,summary{cursor:pointer}button{border:0;background:none;padding:0}
+a{text-decoration:none}a:hover{color:var(--sea)}button:not(:disabled):hover{color:#fff;background:#273330}button:disabled{opacity:.35;cursor:default}
+:focus-visible{outline:3px solid var(--brass);outline-offset:3px}img{display:block;user-select:none;-webkit-user-drag:none}svg{display:block;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+main,header,footer{max-width:2050px;margin:auto;padding-inline:var(--side)}
+header,.row,.brand,.actions,.sub,nav{display:flex;align-items:center}header,.row{justify-content:space-between;gap:18px}
+header{min-height:76px;border-bottom:1px solid var(--line);padding-block:13px;flex-wrap:wrap}
+.brand{gap:11px;color:var(--ink)}.logo{width:34px;height:34px;border:2px solid var(--sea);border-radius:100%;display:grid;place-items:center;color:var(--sea)}
+.brand b{letter-spacing:-.055em;font-size:22px}.brand small{font-family:var(--mono);font-size:13px;color:var(--sea)}
+nav{font-size:14px;gap:25px;color:var(--dim)}nav a{white-space:nowrap}
+.play,.btn{display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border-radius:5px;border:1px solid var(--line);font-size:14px;font-weight:600}
+.play{background:var(--sea);color:#102920;border-color:var(--sea)}.play:hover{background:#ade6d2;color:#0a2c21}
+main{padding-top:24px}h1,h2{font-size:clamp(23px,2.1vw,36px);font-weight:680;letter-spacing:-.055em;line-height:1.25}
+.sub{gap:10px;color:var(--sea);font-size:13px;font-weight:650;margin-bottom:6px}.sub .counts{font-family:var(--mono);letter-spacing:.06em;color:var(--muted);font-weight:400}
+.actions{gap:12px}.controls{display:flex;gap:3px;background:#0c100f;border:1px solid var(--line);padding:3px;border-radius:7px}
+.controls button{padding:7px 15px;font-size:14px;border-radius:4px;color:var(--dim);white-space:nowrap}.controls [aria-pressed=true]{background:#293d36;color:#baf0de}
+.icon{display:grid;place-items:center;width:41px;height:41px;color:var(--ink);border:1px solid var(--line);border-radius:6px;background:var(--panel)}
+#gallery{scroll-margin-top:10px}.view{margin-top:17px}.pair{position:relative;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:5px;background:#0c1010;overflow:hidden;isolation:isolate}
+.pic{position:relative;overflow:hidden;aspect-ratio:16/9;background:#0c100f;cursor:zoom-in;min-width:0}
+.pic img{width:100%;height:100%;object-fit:cover;transform-origin:var(--cx,50%) var(--cy,50%);transform:scale(var(--mag,1))}
+.pic span{position:absolute;top:15px;left:16px;background:rgba(11,16,15,.88);border:1px solid #ffffff20;color:#fcf8ea;padding:6px 11px;border-radius:4px;font-size:13px;font-weight:bold;display:flex;gap:10px;align-items:center;pointer-events:none}
+.pic em{font:13px var(--mono);color:var(--brass)}#right em{color:var(--sea)}
+.pair[data-style=split],.pair[data-style=only]{display:block;width:min(100%,130vh);margin:auto}
+.pair[data-style=split] .pic,.pair[data-style=only] .pic{width:100%;cursor:default}
+.pair[data-style=split] #right{position:absolute;inset:0;clip-path:inset(0 0 0 var(--cut,50%))}
+.pair[data-style=only] #left{display:none}.pair[data-style=split] #right span{left:auto;right:16px}
+.pair[data-style=split][data-side=old] #right span,.pair[data-style=split][data-side=new] #left span{display:none}
+.pair[data-style=split] #wipe,.pair[data-style=split] #hair{display:block}
+#hair,#wipe{display:none;position:absolute;top:0;bottom:0}#hair{left:var(--cut,50%);width:2px;pointer-events:none;background:#f9f6e4;filter:drop-shadow(0 1px 3px #000b)}
+#hair i{position:absolute;left:0;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;border-radius:100%;width:41px;height:41px;background:#f6f4e9;color:#12221c}
+#wipe{appearance:none;background:transparent;margin:0;inset:0;width:100%;height:100%;cursor:ew-resize;opacity:0;touch-action:pan-y}
+#wipe::-webkit-slider-thumb{appearance:none;width:2px;height:100%}#wipe::-moz-range-thumb{width:2px;height:100%}
+#wipe:focus-visible+#hair i{box-shadow:0 0 0 5px var(--sea)}.pair[data-zoom=true] .pic{cursor:zoom-out}
+#desc{font-size:15px;color:#d3d9d2;max-width:1000px}.caption{min-height:68px;padding-block:13px}
+.sizes{white-space:nowrap;display:flex;align-items:center;gap:10px;color:var(--muted);font:13px var(--mono)}.sizes .model{color:var(--sea);font:600 14px "Malgun Gothic",sans-serif}.sizes a{border-bottom:1px solid #6f7972;padding-bottom:2px}
+#stage:fullscreen{background:#0b100f;width:100vw;height:100%;display:flex;flex-direction:column;justify-content:center;margin:0;padding:14px max(12px,2vw);overflow:auto}
+#stage:fullscreen .pair{max-width:calc((100vh - 132px)*3.55);margin-inline:auto}#stage:fullscreen .pair:not([data-style=dual]){max-width:calc((100vh - 132px)*1.77)}
+#stage:fullscreen .caption{min-height:55px}
+#groups,#thumbnails,#topics{display:flex;align-items:center;gap:5px;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#40504b transparent}
+#groups{padding:6px 0 12px;border-top:1px solid var(--line)}
+#groups button{flex:none;padding:10px 14px 8px;border-bottom:2px solid transparent;color:var(--dim);font-size:14px;font-weight:600;white-space:nowrap}
+#groups button[aria-current=true]{color:var(--sea);border-color:var(--sea)}#groups small{margin-left:8px;font:12px var(--mono);color:#81908a}
+.filmstrip{gap:12px}#thumbnails{flex:1;align-items:start;padding:2px 1px 10px;gap:11px;scroll-snap-type:x proximity}
+#thumbnails button{flex:1 0 clamp(125px,10.1vw,188px);max-width:240px;min-width:0;display:block;text-align:left;color:var(--dim);scroll-snap-align:start;border:1px solid transparent;position:relative}
+#thumbnails img{width:100%;aspect-ratio:16/9;object-fit:cover;background:#1c2725;opacity:.77}
+#thumbnails span{display:block;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;font-size:13px;padding:6px 0}
+#thumbnails button[aria-current=true] span{color:var(--sea);font-weight:600}
+#thumbnails button[aria-current=true] img,#thumbnails button:hover img{opacity:1}
+#thumbnails button[aria-current=true] img{outline:2px solid var(--sea);outline-offset:-2px}
+.filmstrip>.icon{flex:0 0 38px;margin-bottom:34px}
+.help{margin-top:10px;font-size:13px;color:var(--muted);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+kbd{background:#202926;font:13px var(--mono);color:#c0cdc6;padding:2px 5px;border-radius:3px}
+section+section{margin-top:clamp(48px,5vw,88px);padding-top:28px;border-top:1px solid var(--line)}
+section{scroll-margin-top:10px}#film p,#data p,details p{font-size:15px;color:var(--dim);line-height:1.77}
+.lead{margin:9px 0 22px;max-width:92ch}video{width:100%;max-height:79vh;aspect-ratio:16/9;background:#080c0b;display:block}
+#topics{gap:8px;padding:14px 0}#topics button{white-space:nowrap;font-size:13px;border:1px solid var(--line);border-radius:6px;color:var(--dim);padding:9px 13px}
+#topics span{margin-right:10px;font:12px var(--mono);color:var(--sea)}#topics [aria-current=true]{background:#263d35;color:white;border-color:#598e7e}
+.measures{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:24px 0 30px}
+.metric{padding:19px 0 22px;border-block:1px solid var(--line)}
+.metric h3{font-size:16px;font-weight:650;letter-spacing:-.02em}.metric a{display:inline-flex;align-items:center;gap:10px}
+.metric strong{display:block;font-size:clamp(25px,2.45vw,46px);line-height:1.26;font-weight:590;color:var(--sea);letter-spacing:-.059em;margin-block:10px;font-variant-numeric:tabular-nums}
+.metric strong span{color:#a9b5af;font-weight:500}.metric strong i{font-weight:400;font-size:.72em;color:#6c7d77;margin-inline:.5em;font-style:normal}
+#data .metric p{font-size:14px;max-width:53ch}
+h3{letter-spacing:-.035em;font-size:21px}#data>h3{margin-top:34px}
+.table{overflow-x:auto;margin:18px 0 10px;scrollbar-width:thin}table{width:100%;border-collapse:collapse;white-space:nowrap;font-variant-numeric:tabular-nums}
+td,th{padding:14px 17px;font-size:15px;text-align:right;border-bottom:1px solid var(--line)}
+tr> :first-child{text-align:left}thead th{color:var(--dim);background:#19211f;font-size:13px}
+td{font:16px var(--mono);color:#bdc8c2}td.new{color:#90e6ca}tbody th{font-weight:500}td small,th small{display:block;font:12px/1.5 var(--mono);color:#95a39e}
+#data .fine{font-size:13px;color:#a7b5ae}details{margin-top:20px;background:#161d1b;padding:16px 21px;border-radius:6px}
+summary{font-weight:650}details p{margin-top:10px;max-width:112ch}details a,.link{color:var(--sea);text-decoration:underline;text-underline-offset:4px}
+details .table{max-height:57vh;border-bottom:1px solid #43534d;scrollbar-color:#50635b #15201d}
+details table thead th{position:sticky;top:0;z-index:2}
+#recheck{margin-top:26px}
+#runs h3{font-size:18px}
+#runs .fine{margin-top:9px}
+#runs .runLabel{display:none}
+#runs .runLabel.now{color:#90e6ca}
+#data .table:focus-visible{outline-offset:1px}
+@media(max-width:850px){
+ #runs .runLabel{display:block;font-weight:700;color:#d1d9d6}
+ #runs .runTable tr>:nth-child(2),#runs .runTable tr>:nth-child(3){display:none}
+ #data .table tr>:first-child{position:sticky;left:0;width:128px;min-width:128px;max-width:128px;white-space:normal;word-break:keep-all;overflow-wrap:normal;background:#19211f;z-index:1}
+ #data .table thead tr>:first-child{z-index:3}
+ #data .table tbody th{font-size:12px;line-height:1.45}
+ #data .table td,#data .table th{padding:9px}
+ #data .table tr>:first-child small{font-size:11px;word-break:normal;overflow-wrap:normal}
+}
+details th,details td{font-size:13px;padding:9px 11px}
+footer{margin-top:56px;border-top:1px solid var(--line);padding-block:30px 50px;color:var(--muted);font-size:14px}
+footer nav{flex-wrap:wrap;gap:9px 20px}footer p{margin-top:14px}
+@media(max-width:1060px){
+ .controls button{padding:7px 10px}.actions{gap:7px}.measures{gap:13px}.metric{padding-block:14px}
+ #thumbnails button{flex-basis:138px}.caption{align-items:start}.sizes{margin-top:6px}
+ header{gap:12px}nav{gap:17px}.brand b{font-size:20px}
+}
+@media(max-width:795px){
+ header{min-height:0;padding-block:15px}.brand small{font-size:11px}.brand b{font-size:19px}.brand{gap:8px}.logo{width:29px;height:29px}.logo svg{width:16px}
+ nav{gap:15px;font-size:13px}.play,.btn{padding:7px 10px;font-size:13px}main{padding-top:19px}
+ #tools{align-items:flex-start;flex-direction:column;gap:14px}.actions{width:100%;gap:6px}.controls{margin-right:auto}.controls button{font-size:13px}
+ #stage:fullscreen #tools{flex-direction:row;align-items:center}#stage:fullscreen #tools>:first-child{display:none}
+ #stage:fullscreen #desc{display:none}#stage:fullscreen .caption{min-height:36px;padding-block:6px}
+ #stage:fullscreen .pair{max-width:calc((100vh - 130px)*3.55)}
+ .caption{flex-wrap:wrap;gap:6px}.sizes{margin:2px 0 0}.sizes .model{font-size:13px}.pic span{top:7px;left:7px;font-size:11px;padding:3px 6px;gap:4px}.pic em{font-size:10px}.pair[data-style=split] #right span{right:7px}
+ #desc,#film p,#data p{font-size:14px}.pic{overflow:clip}.pair{gap:2px}.view{margin-top:13px}
+ #groups button{padding-inline:9px;font-size:13px}#groups small{margin-left:5px}#thumbnails{gap:8px}.filmstrip{gap:6px}.filmstrip>.icon{flex:0 0 30px}#thumbnails button{flex:0 0 123px}
+ #thumbnails span{font-size:12px}.help{font-size:12px;gap:5px}.measures{grid-template-columns:1fr;gap:0}.metric{border-top:none}.metric:first-child{border-top:1px solid var(--line)}
+ .metric strong{margin-block:6px}#film .row,#data .row{gap:10px;flex-wrap:wrap}
+ #data .metric p{max-width:none}.table{margin-top:14px}th,td{padding:10px;font-size:14px}thead th{font-size:12px}details{padding:14px}
+ h3{font-size:18px}.wide{display:none}
+}
+@media(max-width:580px){
+ header nav{width:100%;justify-content:space-between;gap:8px}
+ .icon{width:35px;height:35px}.controls{gap:1px;padding:2px}.controls button{padding:7px 9px}#thumbnails button{flex-basis:110px}
+ #tools h1{font-size:23px}.pic em{display:none}#hair i{width:32px;height:32px}
+ .caption{padding-block:10px 15px}#desc{font-size:13px}.sizes{font-size:12px}
+ #groups{padding-bottom:6px}.help kbd,.help .wide{display:none}footer nav{justify-content:start;gap:13px}
+}
+@media(max-width:440px){header nav{flex-wrap:wrap}header nav .play svg{display:none}.sizes{gap:8px}}
+@media(max-width:385px){header nav{gap:5px}.play{padding:6px}.sizes{font-size:11px}.controls button{padding-inline:6px}.actions{gap:4px}.icon{width:32px}nav{font-size:12px}.play,.btn{font-size:12px}.filmstrip>.icon{flex-basis:23px}}
+/*WINDOW_STYLE*/
+.cost-toolbar{display:flex;align-items:center;gap:10px 26px;flex-wrap:wrap;margin:20px 0 10px}
+.cost-toolbar label{display:flex;align-items:center;gap:8px;font-size:14px}
+.cost-toolbar select{color:inherit;font:inherit;background:#182421;border:1px solid var(--line);border-radius:7px;padding:7px}
+#byScene table thead th{background:#1b2726}
+#costRows .slower{color:#f9b98e}
+#costRows .faster{color:var(--sea)}
+#byScene .costBar{width:20%;min-width:128px;text-align:left}
+.costBar i{display:block;background:#87928d;height:5px;border-radius:1px}
+.costBar i+i{background:var(--sea);margin-top:4px}
+#costNote{font-variant-numeric:tabular-nums}
+@media(max-width:520px){
+ .cost-toolbar{flex-direction:column;align-items:stretch}
+ .cost-toolbar label{justify-content:space-between;font-size:12px}
+ #byScene .costBar{min-width:90px}
+ #byScene td,#byScene th{font-size:12px;padding:9px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+ <symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M15 20h5v-5M9 20H4v-5"/></symbol>
+ <symbol id="zoom" viewBox="0 0 24 24"><circle cx="10.4" cy="10.4" r="6.9"/><path d="M15.7 15.7l5.4 5.4M7.5 10.4h5.8m-2.9-2.9v5.8"/></symbol>
+ <symbol id="launch" viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11"/></symbol>
+ <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+</defs></svg>
+<header>
+ <a class="brand" href="#pontoons"><span class="logo"><svg width="21" height="21" viewBox="0 0 24 24"><path d="M6 16V9a6 6 0 0 1 12 0v7H6Zm1 0-3 5m13-5 3 5M6 10h12M9 13h.3m5.4 0h.3"/></svg></span><b>청명역 · 두 번의 불빛</b><small>0.8.0</small></a>
+ <nav aria-label="목차"><a href="#gallery">전후 비교</a><a href="parts.html">소품 도감</a><a href="#film">영상</a><a href="#data">검증 결과</a><a class="play" href="../../index.html" target="_blank" rel="noopener">게임 열기 <svg width="15" height="15"><use href="#launch"/></svg></a></nav>
+</header>
+<main>
+<section id="gallery" aria-label="같은 시점에서 본 두 버전">
+ <div id="stage">
+  <div class="row" id="tools">
+   <div><div class="sub"><span id="area"></span><span class="counts" id="count"></span></div><h1 id="title" aria-live="polite"></h1></div>
+   <div class="actions">
+    <div class="controls" aria-label="보기 방식" role="group">
+     <button id="dual" aria-pressed="true">나란히</button>
+     <button id="split" aria-pressed="false">밀어서 비교</button>
+     <button id="only" aria-pressed="false">수정 후</button>
+    </div>
+    <button class="icon" id="closer" aria-pressed="false" title="두 화면을 함께 2배 확대" aria-label="두 화면을 함께 2배 확대"><svg width="21" height="21"><use href="#zoom"/></svg></button>
+    <button class="icon" id="full" title="전체 화면" aria-label="전체 화면"><svg width="21" height="21"><use href="#expand"/></svg></button>
+   </div>
+  </div>
+  <div class="view">
+   <div class="pair" id="pair" data-style="dual" data-zoom="false">
+    <figure class="pic" id="left"><img id="old" alt="" fetchpriority="high"><span>수정 전 <em>0.7.0</em></span></figure>
+    <figure class="pic" id="right"><img id="now" alt="" fetchpriority="high"><span>수정 후 <em>0.8.0</em></span></figure>
+    <input id="wipe" type="range" min="0" max="100" value="50" step=".1" aria-label="수정 전 화면을 보여 줄 비율">
+    <div id="hair" aria-hidden="true"><i><svg width="25" height="25" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5m8 0 5-5-5-5"/></svg></i></div>
+   </div>
+  </div>
+  <div class="caption row">
+   <p id="desc"></p>
+   <div class="sizes"><a id="object" class="model" href="parts.html">3D로 보기</a> <span class="wide">1920 × 1080</span> <a id="oldFile" href="#" target="_blank" rel="noopener">수정 전 원본</a><a id="newFile" href="#" target="_blank" rel="noopener">수정 후 원본</a></div>
+  </div>
+ </div>
+ <div id="groups" aria-label="장소 바로 가기"></div>
+ <div class="row filmstrip">
+  <button class="icon" id="prev" aria-label="이전 장면"><svg width="20" height="20" style="transform:rotate(180deg)"><use href="#arrow"/></svg></button>
+  <div id="thumbnails" aria-label="위치별 장면"></div>
+  <button class="icon" id="next" aria-label="다음 장면"><svg width="20" height="20"><use href="#arrow"/></svg></button>
+ </div>
+ <div class="help"><span class="wide"><kbd>←</kbd> <kbd>→</kbd> 장면 이동　 <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> 보기 전환　 </span><span id="tip">사진을 누르면 같은 위치를 확대합니다.</span></div>
+</section>
+<section id="film">
+ <div class="row"><div><div class="sub">두 버전으로 따라가는 52초</div><h2>움직이면서 보는 차이</h2></div>
+ <a class="btn" id="master" download>1440p 원본 <svg width="17" height="17"><use href="#download"/></svg></a></div>
+ <p class="lead">앞의 세 장면에서 경사로와 터널, 강 건너 창문을 볼 수 있습니다. 같은 경로를 두 번 렌더링해 나란히 놓고 게임 속 환경음을 입혔습니다.</p>
+ <video id="reel" controls playsinline preload="none" poster="cover.jpg" aria-label="청명역 버전별 비교 영상. 왼쪽 수정 전, 오른쪽 수정 후. 대사 없이 게임 속 환경음이 나옵니다."></video>
+ <div id="topics" aria-label="영상 장면 선택"></div>
+ <!--WINDOW_WALK-->
+</section>
+<section id="data">
+ <div class="row"><div><div class="sub">청명역 0.7.0 → 0.8.0</div><h2>같은 경로에서 측정한 결과</h2></div>
+  <a class="btn" href="Cheongmyeong-Windows-x64.zip" download>Windows x64 압축본 <svg width="17" height="17"><use href="#download"/></svg></a>
+ </div>
+ <div class="measures" id="metrics"></div>
+ <h3>Windows 실행 파일</h3>
+ <p class="lead" id="environment"></p>
+ <div class="table" tabindex="0" aria-label="버전별 평균 프레임 비교">
+  <table><thead><tr><th>실행 경로</th><th>내부 해상도</th><th>이전 평균 FPS</th><th>현재 평균 FPS</th><th>이전 하위 1%</th><th>현재 하위 1%</th></tr></thead><tbody id="rates"></tbody></table>
+ </div>
+ <p class="fine" id="method"></p>
+ <p class="lead" id="takeaway"></p>
+ <details id="runs"><summary>시작 시간, 프레임 지연, 메모리와 구간별 수치</summary>
+  <p>기본 측정은 각 경로에서 버전당 두 번씩 했습니다. 시작 시간은 프로그램 실행부터 첫 장면을 그렸다는 응답을 받을 때까지 걸린 시간입니다. 일시적으로 느려진 한 프레임이 하위 1%에 미친 영향도 볼 수 있도록 각 주행을 구분했습니다.</p>
+  <p class="fine">기본 주행 20회가 담겨 있습니다. 표 안에서 스크롤하면 내장 그래픽과 4K 결과도 볼 수 있습니다.</p>
+  <div class="table" tabindex="0" aria-label="기본 주행 20회의 측정 결과"><table class="runTable"><thead><tr><th>경로</th><th>버전</th><th>회차</th><th>시작 시간</th><th>평균 FPS</th><th>하위 1%</th><th>50ms 초과</th><th>가장 긴 프레임</th><th>전용 커밋</th><th>작업 집합</th><th>메모리 표본 수</th></tr></thead><tbody id="peaks"></tbody></table></div>
+  <div id="recheck" hidden>
+   <h3>같은 코스 추가 확인</h3>
+   <p>첫 측정에 긴 지연이 있어 같은 EXE로 두 번씩 더 달렸습니다. 위 기본 측정값은 그대로 두었습니다. 아래는 추가로 달린 결과입니다.</p>
+   <div id="extraNote"></div>
+   <div class="table" tabindex="0" aria-label="추가 주행 상세 수치"><table class="runTable"><thead id="recheckHead"></thead><tbody id="again"></tbody></table></div>
+  </div>
+  <p>시작 직후부터 7초마다 EXE와 WebView2 프로세스들의 메모리를 합산하고 주행 시간 안에 든 표본의 중앙값을 표시했습니다. 전용 커밋은 각 프로세스가 전용으로 확보한 메모리입니다. 물리 메모리에 올라온 페이지를 합한 작업 집합에는 공유 페이지가 여러 번 들어갈 수 있습니다. 두 열은 서로 더하지 않습니다. 그래픽 카드 메모리는 별도로 봐야 합니다.</p>
+  <p>각 경로를 구간별로 나눴습니다. 프레임 시간이 길어질수록 순간적인 끊김이 더 눈에 띕니다. 99백분위는 100프레임 중 99개가 그 안에 처리됐다는 뜻입니다.</p>
+  <div class="table" tabindex="0" aria-label="경로를 구간별로 나눈 측정 결과"><table><thead><tr><th>구간</th><th>이전 평균 FPS</th><th>현재 평균 FPS</th><th>이전 99백분위</th><th>현재 99백분위</th></tr></thead><tbody id="parts"></tbody></table></div>
+ </details>
+ <details><summary>물과 원경을 어떻게 비교했나요?</summary>
+  <p>터널은 850×476에서 시선 높이 두 가지, 횡방향 위치 세 곳, 배율 네 가지로 각각 85번 전진했습니다. 화면 하단 중앙에서 거의 흰 픽셀이 1.5%를 넘을 때 물을 숨기고 다시 그렸습니다. 물을 숨겼을 때 사라지는 밝은 부분이 같은 기준을 넘는 경우만 셌습니다.</p>
+  <p>아파트는 1280×720에서 시각을 고정하고 같은 방향으로 카메라를 옮겼습니다. 건물 영역의 40회 연속 비교에서 8비트 밝기가 한 번에 12 이상 바뀐 픽셀의 비중입니다. 실제로 움직이는 윤곽도 포함하므로 깜박임만 따로 측정한 값은 아닙니다.</p>
+  <p id="riverDetail"></p>
+  <p>가까운 곳과 수면은 원경 안정화 대상에서 뺐습니다. 창문이 작아지면 실내를 그림으로 줄이고 창틀의 강한 명암을 완화합니다. 터치 기기의 가벼운 렌더링 경로는 이전 프레임을 합성하지 않습니다.</p>
+ </details>
+ <details id="byScene"><summary>45개 장면의 렌더링 시간과 그리기 횟수</summary>
+  <p id="renderDetail"></p>
+  <div class="cost-toolbar">
+   <label>그래픽 장치 <select id="choiceDevice"><option value="native">RTX 5080 · 1920×1080</option><option value="eco">Radeon 내장 · 960×540</option></select></label>
+   <label>정렬 <select id="choiceSort"><option value="route">장면 순서</option><option value="slow">늘어난 시간순</option><option value="fast">줄어든 시간순</option><option value="long">현재 시간순</option></select></label>
+  </div>
+  <p id="costNote" aria-live="polite"></p>
+  <div class="table" tabindex="0" aria-label="선택한 장치에서 장면별 렌더링 시간">
+   <table><thead><tr><th>장면</th><th>이전 ms</th><th>현재 ms</th><th>변화 ms</th><th class="costBar">이전과 현재</th><th>그리기 횟수</th><th>삼각형 수</th></tr></thead><tbody id="costRows"></tbody></table>
+  </div>
+  <p>위 막대는 이전, 아래 막대는 현재 시간입니다. 짧을수록 빠릅니다. 작은 시간 차이는 실행마다 달라질 수 있습니다. 사진이 있는 추가 구도에는 링크를 달았습니다. 손전등 밝기와 미세한 시점 이동은 사진과 다를 수 있습니다.</p>
+  <p>오른쪽 두 열은 이전 → 현재 순입니다. 각 실행에서 마지막으로 측정한 프레임의 수치를 두 번의 실행에 걸쳐 평균 냈습니다. 그림자와 수면 반사를 위한 작업도 포함합니다. 물체 수와 일대일로 대응하지 않습니다.</p>
+ </details>
+ <details><summary>모델, 빛과 최적화</summary>
+  <p id="modelDetail"></p>
+  <p id="placedDetail"></p>
+  <p id="shapeDetail"></p>
+  <p id="helmDetail"></p>
+  <p><a href="parts.html">소품 도감 열기</a>에서 좌우 방향키로 항목을 고르고, 1부터 4까지 숫자 키를 눌러 거리별 형상을 바꿀 수 있습니다. 나란히 보기를 켜면 왼쪽은 근접 모형으로 유지됩니다.</p>
+  <p>가까운 곳에서는 두께, 가장자리, 연결부가 실제로 드러나는 구조를 사용합니다. 멀리서는 글자와 얇은 무늬에 텍스처를 사용하고, 화면에서 구분할 수 있는 틈과 윤곽을 우선 남겼습니다. 일부 정적 그림자에는 간략한 모형을 사용합니다.</p>
+ </details>
+ <details><summary>실행과 저장 검증</summary><p id="checks"></p>
+  <p>테스트용 기록에서 새 이야기를 시작해 두 장의 표와 마지막 사진을 확보했습니다. 압축본의 실행 파일을 닫고 다시 실행한 뒤 같은 상태로 강나루에 복귀했습니다. 모바일 검사는 데스크톱 Chrome의 터치 에뮬레이션으로 진행했습니다.</p>
+  <p><a href="results.json">결과 데이터</a> · <a href="SHA256SUMS.txt">파일별 SHA-256</a> · <a href="../../tools/CRAFT.md">재현 절차</a></p>
+ </details>
+</section>
+</main>
+<footer>
+ <nav aria-label="관련 파일"><a href="../../index.html#story">이야기 시작</a><a href="../../index.html#free">자유 탐색</a><a href="../../index.html#river">노을 항해</a><a href="../workshop/making-of.html">소품 분해도</a><a href="../../README.md">조작과 저장 안내</a></nav>
+ <p>청명역 · 두 번의 불빛　0.8.0　/　모든 비교 사진은 두 배포본에서 같은 시점으로 촬영했습니다.</p>
+</footer>
+<script id="dataset" type="application/json"><!--DATA--></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const {report:r,items,film,videoName,featured}=JSON.parse($('dataset').textContent);
+const root=$('gallery'),pair=$('pair'),wipe=$('wipe'),strip=$('thumbnails'),groups=$('groups'),reel=$('reel');
+const modes=['dual','split','only'],n=items.length;
+const names=Array.from(new Set(items.map(o=>o.group)));
+const pad=n=>String(n).padStart(2,'0');
+const el=(tag,parent,t='')=>{const x=document.createElement(tag);x.textContent=t;parent.appendChild(x);return x};
+const center=(box,b)=>{
+  const d=b.getBoundingClientRect(),p=box.getBoundingClientRect();
+  if(d.left<p.left||d.right>p.right)box.scrollLeft+=d.left-p.left-(p.width-d.width)/2;
+};
+let index=0,mode='dual',zoom=false;
+const holders=new Map(),starts=new Map();
+for(const group of names){
+  const which=items.findIndex(x=>x.group===group);
+  const b=el('button',groups,group);
+  el('small',b,items.filter(o=>o.group===group).length);
+  b.onclick=()=>choose(which);
+  starts.set(group,b);
+}
+function setZoom(on){
+  zoom=on;pair.style.setProperty('--mag',on?2:1);
+  pair.dataset.zoom=String(on);$('closer').setAttribute('aria-pressed',String(on));
+  $('closer').title=on?'원래 크기로 보기':'같은 부분을 2배 확대';
+  $('closer').setAttribute('aria-label',$('closer').title);
+  $('tip').textContent=mode==='split'?'가운데 경계선을 옮겨 같은 위치를 비교하세요.':on?'사진 안에서 움직이면 확대 위치도 따라옵니다.':'사진을 누르면 같은 위치를 확대합니다.';
+}
+function pan(x,y){
+  pair.style.setProperty('--cx',Math.max(0,Math.min(1,x))*100+'%');
+  pair.style.setProperty('--cy',Math.max(0,Math.min(1,y))*100+'%');
+}
+function setMode(next){
+  mode=next;pair.dataset.style=next;
+  for(const k of modes)$(k).setAttribute('aria-pressed',String(k===next));
+  pan(.5,.5);setZoom(false);wipe.value=50;wipe.oninput();
+}
+for(const k of modes)$(k).onclick=()=>setMode(k);
+wipe.oninput=()=>{
+  pair.style.setProperty('--cut',wipe.value+'%');
+  pair.dataset.side=+wipe.value>82?'old':+wipe.value<18?'new':'both';
+  wipe.setAttribute('aria-valuetext','수정 전 '+Math.round(wipe.value)+'%');
+};
+$('closer').onclick=()=>{pan(.5,.5);setZoom(!zoom)};
+for(const fig of document.querySelectorAll('.pic')){
+  function follow(e){
+    const t=fig.getBoundingClientRect();pan((e.clientX-t.left)/t.width,(e.clientY-t.top)/t.height);
+  }
+  fig.onclick=e=>{if(mode==='split')return;follow(e);setZoom(!zoom)};
+  fig.onpointermove=e=>{if(zoom&&mode!=='split'&&e.pointerType!=='touch')follow(e)};
+}
+const stage=$('stage');
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href^="#"]');
+  if(!a)return;
+  if(a.hash!=='#film')reel.pause();
+  if(['#windows','#byScene','#runs'].includes(a.hash)&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.shiftKey){
+    const target=$(a.hash.slice(1));
+    target.open=true;
+    if(document.fullscreenElement===stage){
+      e.preventDefault();
+      document.exitFullscreen().then(()=>{
+        if(location.hash!==a.hash)location.hash=a.hash;
+        target.scrollIntoView({block:'start'});
+        target.querySelector('summary').focus({preventScroll:true});
+      });
+      return;
+    }
+  }
+  const target=items.findIndex(d=>'#'+d.id===a.hash);
+  if(target>=0&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.shiftKey){
+    e.preventDefault();
+    if(location.hash!==a.hash){
+      try{history.pushState(null,'',a.hash)}catch{location.hash=a.hash}
+    }
+    choose(target,false);
+    root.scrollIntoView({block:'start'});
+  }
+});
+$('full').hidden=!document.fullscreenEnabled;
+if(!document.fullscreenEnabled)$('full').style.display='none';
+$('full').onclick=async()=>{
+  if(document.fullscreenElement)await document.exitFullscreen();
+  else await stage.requestFullscreen();
+};
+document.onfullscreenchange=()=>{
+  const label=document.fullscreenElement?'전체 화면 닫기':'전체 화면';
+  $('full').title=label;$('full').setAttribute('aria-label',label);
+};
+function choose(i,save=true){
+  const prev=holders.size&&items[index].group;
+  index=(i+n)%n;
+  const {group,id,title,text}=items[index];
+  if(save&&location.hash!=='#'+id){
+    try{history.replaceState(null,'','#'+id)}catch{location.hash=id}
+  }
+  $('object').href='parts.html'+(featured[id]?'#'+featured[id]:'');
+  $('object').textContent=featured[id]?'3D로 보기':'소품 도감';
+  $('count').textContent=pad(index+1)+' / '+n;
+  $('title').textContent=title;$('area').textContent=group;$('desc').textContent=text;
+  if(['blocks','apartments','tall'].includes(id)){
+    const link=el('a',$('desc'),'이동 장면 보기 ↘');link.href='#windows';link.className='link';
+  }
+  $('old').src=$('oldFile').href='before/'+id+'.jpg';
+  $('now').src=$('newFile').href='after/'+id+'.jpg';
+  $('old').alt=title+' 수정 전';$('now').alt=title+' 수정 후';
+  if(prev!==group){
+    strip.replaceChildren();holders.clear();
+    items.forEach((v,j)=>{
+      if(v.group!==group)return;
+      const b=el('button',strip),t=el('img',b);
+      t.alt='';t.src='thumb/'+String(j).padStart(3,'0')+'.jpg';
+      el('span',b,v.title);b.title=v.title;b.onclick=()=>choose(j);
+      holders.set(j,b);
+    });
+    strip.scrollLeft=0;
+  }
+  for(const [j,b]of holders)b.setAttribute('aria-current',String(j===index));
+  for(const [k,b]of starts)b.setAttribute('aria-current',String(k===group));
+  center(groups,starts.get(group));center(strip,holders.get(index));
+  pan(.5,.5);setZoom(false);
+}
+$('prev').onclick=()=>choose(index-1);$('next').onclick=()=>choose(index+1);
+function loadHash(initial=false){
+  const key=location.hash.slice(1);
+  if(key==='windows')$('windows').open=true;
+  if(key==='byScene'||key==='runs')$(key).open=true;
+  const i=items.findIndex(s=>s.id===key);
+  if(initial||i>=0)choose(i>=0?i:key==='windows'?items.findIndex(s=>s.id==='blocks'):0,false);
+  if(!initial&&i>=0)root.scrollIntoView({block:'start'});
+}
+window.onhashchange=()=>loadHash();
+window.onkeydown=e=>{
+  if($('windows').contains(e.target)||e.target.tagName==='SELECT'||e.target===reel||e.target===wipe||e.ctrlKey||e.altKey||e.metaKey)return;
+  if(e.key==='Escape'){setZoom(false);return}
+  if($('stage').getBoundingClientRect().bottom<0&&!document.fullscreenElement)return;
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+    e.preventDefault();choose(index+(e.key==='ArrowLeft'?-1:1));
+  }else if(['1','2','3'].includes(e.key)){setMode(modes[+e.key-1])}
+};
+loadHash(true);setMode(mode);
+$('master').href=videoName;
+reel.src=film.compact.name;
+const segments=film.chapters.map(part=>{
+  const b=el('button',$('topics')),time=part.frame/film.fps;
+  el('span',b,Math.floor(time/60)+':'+pad(Math.floor(time%60)));
+  b.appendChild(document.createTextNode(part.title));
+  b.onclick=()=>{reel.currentTime=time+.03;reel.play().catch(()=>{})};
+  return b;
+});
+let cursor=-1;
+reel.ontimeupdate=()=>{
+  const j=film.chapters.filter(c=>c.frame<=reel.currentTime*film.fps).length-1;
+  if(j===cursor||j<0)return;
+  for(const [i,b]of segments.entries())b.setAttribute('aria-current',String(i===j));
+  cursor=j;center($('topics'),segments[j]);
+};
+function metric(id,title,a,b,explanation){
+  const m=el('div',$('metrics'));m.className='metric';
+  const h=el('h3',m);el('a',h,title+' ↗').href='#'+id;
+  const t=el('strong',m);el('span',t,a);el('i',t,'→');t.appendChild(document.createTextNode(b));
+  el('p',m,explanation);
+}
+const percent=v=>v.toFixed(2)+'%',format=n=>n.toLocaleString('ko-KR');
+const {water,stability,game,batches,model,checks}=r;
+metric('whiteout','수면의 흰 영역',water.before.receiver+'장',water.after.receiver+'장',format(water.after.total)+'개 시점 중 터널 바닥에 큰 흰 반사가 나타난 장면입니다.');
+metric('windows','아파트의 급격한 밝기 변화',...stability.walk.map(percent),'2.2㎝씩 옆으로 걸을 때 밝기가 크게 바뀐 픽셀 비율입니다. 제목을 눌러 41장을 재생해 보세요.');
+metric('blocks','물에 비친 아파트',...stability.wake.map(percent),'같은 움직임으로 아파트 바로 아래 강물의 반사 영역을 비교했습니다.');
+$('riverDetail').textContent='한 번에 4㎜만 움직인 경우에도 같은 아파트에서 '+percent(stability.small[0])+'에서 '+percent(stability.small[1])+'로 줄었습니다. 빠른 회전과 시점 이동 등을 포함한 '+checks.tracking+'가지 조건에서 정지 후 화면도 확인했습니다.';
+$('environment').textContent=r.machine+'에서 각 버전의 실행 파일을 한 번에 하나씩 실행했습니다. 전용 그래픽은 GeForce RTX 5080, 내장 그래픽은 AMD Radeon Graphics입니다.';
+const alias={platform:'승강장',stairs:'계단',tracks:'선로',flood:'침수 구간',torch:'손전등',return:'돌아오는 길'};
+function attempts(g,tbody){
+  for(const side of ['before','after'])for(const [i,run]of g[side].attempts.entries()){
+    const v=g[side],row=el('tr',tbody),id=el('th',row,g.title);
+    el('small',id,g.label+' · '+g.resolution);
+    const version=side==='before'?'0.7.0':'0.8.0';
+    el('small',id,version+' · '+(i+1)+'회').className=side==='before'?'runLabel':'runLabel now';
+    el('td',row,version);
+    el('td',row,(i+1)+'회');el('td',row,(v.boots[i]/1000).toFixed(2)+'초');
+    el('td',row,run.fps.toFixed(2));el('td',row,run.low.toFixed(2));
+    el('td',row,format(run.over50)+'회');el('td',row,run.max.toFixed(1)+' ms');
+    const mem=v.memory[i];
+    for(const n of [mem.privateMiB,mem.workingMiB])el('td',row,format(Math.round(n))+' MiB');
+    el('td',row,mem.samples+'개');
+    if(side==='after')for(const td of row.querySelectorAll('td'))td.className='new';
+  }
+}
+if(r.followup.length){
+  $('recheck').hidden=false;
+  $('recheckHead').append($('peaks').closest('table').tHead.rows[0].cloneNode(true));
+  for(const g of r.followup){
+    const values=key=>[g.before,g.after].map(q=>q.all[key].toFixed(2)).join(' → ');
+    el('p',$('extraNote'),g.title+' · '+g.label+' · 평균 '+values('fps')+' FPS · 하위 1% '+values('low')+' FPS');
+    attempts(g,$('again'));
+  }
+}
+for(const g of game){
+  const tr=el('tr',$('rates')),th=el('th',tr,g.title);
+  el('small',th,g.label);el('td',tr,g.resolution);
+  for(const k of ['fps','low'])for(const s of ['before','after']){
+    const td=el('td',tr,g[s].all[k].toFixed(2));if(s==='after')td.className='new';
+  }
+  attempts(g,$('peaks'));
+  for(let i=0;i<g.before.by.length;i++){
+    const [tag,a]=g.before.by[i],b=g.after.by[i][1];
+    const row=el('tr',$('parts')),name=el('th',row,alias[tag]||tag);
+    el('small',name,g.label+' · '+g.resolution);
+    el('td',row,a.fps.toFixed(2));el('td',row,b.fps.toFixed(2)).className='new';
+    el('td',row,a.p99.toFixed(2)+' ms');el('td',row,b.p99.toFixed(2)+' ms').className='new';
+  }
+}
+$('method').textContent='각 경로는 구버전 → 신버전 → 신버전 → 구버전 순서로 측정했습니다. 하위 1%는 가장 느린 1% 구간의 평균 프레임 간격을 FPS로 바꾼 값입니다. 테스트 창을 숨기고 게임 루프를 측정했습니다. 이 환경에서는 초당 약 120회가 상한이었습니다. 실제 모니터에 표시된 횟수와는 차이가 날 수 있습니다.';
+$('takeaway').textContent=r.note;
+$('modelDetail').textContent='같은 물건의 변형과 기존 모델을 포함한 '+model.count+'개 제작 항목을 각각 네 단계로 검사했습니다. 총 '+model.variants+'개 메시에서 퇴화한 삼각형은 '+model.bad+'개였습니다. 이 목록의 정점 속성은 압축으로 '+model.initial+'MiB에서 '+model.packed+'MiB로 줄였습니다. 게임 전체의 메모리 사용량을 뜻하지 않습니다.';
+$('placedDetail').textContent='실행 중인 게임에서 '+r.placed.models+'개 항목의 정점과 면을 도감 자료와 대조했습니다. 등록된 '+format(r.placed.registered)+'개 배치 중 역과 배에서 각각 보이는 강변 무전기를 한 번만 세면 '+format(r.placed.unique)+'곳입니다. 진행 단계에 따라 교체되는 물건도 포함합니다. 병렬 로딩을 끄고 다시 실행한 최종 검사에서는 '+r.placed.loaderFrames+'개 화면이 일치했습니다.';
+const replay=r.repeat;
+$('placedDetail').append(' 별도로 강나루 도착 장면을 네 번 실행했습니다. 첫 실행과 비교한 '+replay.count+'장 중 '+replay.different+'장에서 차이가 있었습니다.'+(replay.different?' 한 화면 '+format(replay.area)+'픽셀 중 최대 '+format(replay.pixels)+'픽셀에서 색상 채널별로 최대 '+replay.peak+'단계 차이가 났습니다.':'')+' 카메라와 그리는 순서는 같았습니다.');
+const {continuity,outlines,launch}=model;
+$('shapeDetail').textContent='난간과 배관처럼 길게 이어진 부분은 '+continuity.items+'개 항목에서 '+format(continuity.paths)+'개 경로와 사슬 '+continuity.chains+'줄을 검사했습니다. '+outlines.views+'개 방향에서 '+outlines.size+'×'+outlines.size+'로 투영했을 때, 근접 모형이 차지한 영역 중 2픽셀 이내에 원거리 모형이 남지 않은 비율은 항목별 평균 '+percent(outlines.meanLoss[2])+', 최대 '+percent(outlines.maxLoss[2])+'였습니다. 이 검사는 표면의 색과 반사를 제외한 형상만 비교합니다.';
+$('helmDetail').textContent='운전석의 고정된 눈높이에서 보이지 않는 면은 선내 설비 '+launch.seated+'개에 한해 제외했습니다. 예를 들어 조종대는 가까이에서 그리는 삼각형이 '+format(launch.console[0])+'개에서 '+format(launch.console[1])+'개로 줄었습니다. 배 밖에서 보는 시점과 그림자 계산에서는 이 제한을 풀고, 멀리 있는 선착장은 '+launch.remote+'개 항목의 원경용 형상을 더 줄여 함께 그립니다.';
+$('renderDetail').textContent=batches.map(t=>t.note).join(' ')+' 각 구도에서 카메라를 조금씩 움직이며 여러 장을 그린 뒤 한 픽셀을 읽어 GPU 처리를 기다렸습니다. 장면별 중앙값을 합산한 수치입니다. 이 검사는 Chrome에서 실행하며 위의 EXE 주행과 구분합니다.';
+$('checks').textContent='자동 검사 '+checks.unit+'개, 브라우저 시나리오 '+checks.browser+'개와 압축 해제한 실행 파일 검사 '+checks.packed+'개를 통과했습니다. 지하 '+checks.dark+'곳에서 광원을 끄고 유리와 수면에 잔광이 남지 않는지 확인했습니다.';
+const costNames={
+  platform:'승강장',platformLight:'승강장 · 손전등',platformDry:'승강장 · 반사 끔',puddle:'물에 비친 천장',
+  stairs:'계단 위',stairsLamp:'형광등 아래',roof:'천장 역광',brokenWall:'무너진 벽',dark:'터널 안쪽',
+  tunnelMirror:'침수 선로',tunnelDry:'침수 선로 · 반사 끔',train:'탈선 열차',towardGate:'터널에서 역을 바라볼 때',
+  outpost:'임시 구호소',above:'1번 출구',river:'강변 난간',riverDry:'강변 난간 · 반사 끔',
+  bridge:'교량 · 4배',ferry:'여객선 · 4배',reply:'강 건너 답신',wake:'배의 물살',lookBack:'배에서 본 강변',sunset:'노을 항해',evening:'강나루 접안',
+  'craft-puddle':'침수 구간 입구','craft-handrail':'광장 난간','craft-parked':'정박한 해솔호','craft-underway':'해솔호 외부 시점',
+  'craft-pierApproach':'선착장에 다가갈 때','craft-pierBench':'강나루 벤치','craft-shopWide':'매표소 전경','craft-estate':'강 건너에서 본 시가지'
+};
+function showWork(){
+  const metrics=batches.find(m=>m.quality===$('choiceDevice').value);
+  const how=$('choiceSort').value,diff=v=>v.after.ms-v.before.ms;
+  const entries=metrics.views.slice();
+  if(how==='slow')entries.sort((a,b)=>diff(b)-diff(a));
+  if(how==='fast')entries.sort((a,b)=>diff(a)-diff(b));
+  if(how==='long')entries.sort((a,b)=>b.after.ms-a.after.ms);
+  const total=metrics.total,limit=Math.max(...entries.flatMap(m=>[m.before.ms,m.after.ms]));
+  const pct=total.percent;
+  $('costNote').textContent='45개 장면 합계  '+total.before.toFixed(1)+' → '+total.after.toFixed(1)+'ms  ('+(pct>0?'+':'')+pct.toFixed(1)+'%)';
+  const signed=t=>(Math.abs(t)<.005?'0.00':(t>0?'+':'')+t.toFixed(2));
+  const grid=$('costRows');
+  grid.replaceChildren();grid.closest('.table').scrollTop=0;
+  for(const v of entries){
+    const row=el('tr',grid);
+    row.dataset.key=v.key;
+    const th=el('th',row),view=v.key.startsWith('craft-')&&items.find(i=>i.id===v.key.slice(6));
+    th.scope='row';
+    if(view)el('a',th,view.title+' ↗').href='#'+view.id;
+    else th.textContent=costNames[v.key];
+    el('td',row,v.before.ms.toFixed(2));
+    el('td',row,v.after.ms.toFixed(2)).className='new';
+    el('td',row,signed(diff(v))).className=diff(v)<-.005?'faster':diff(v)>.005?'slower':'';
+    const bars=el('td',row);bars.className='costBar';bars.setAttribute('aria-hidden','true');
+    for(const m of [v.before,v.after])el('i',bars).style.width=(100*m.ms/limit)+'%';
+    for(const key of ['draws','triangles'])el('td',row,format(v.before[key])+' → '+format(v.after[key]));
+  }
+}
+$('choiceDevice').onchange=$('choiceSort').onchange=showWork;
+showWork();
+/*WINDOW_PLAYER*/
+</script>
+</body>
+</html>

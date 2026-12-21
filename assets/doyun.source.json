@@ -1,0 +1,14 @@
+{
+  "sculpt": "9fb618f4c570b305d65dac1b4d99b24abb5b954a145b2c6622de300078f5f79b",
+  "runtime": "324c2c85ce11a3d792cb7ee510c356a734eca60fdbfd40e8553d33a94155fdcc",
+  "makehuman": {
+    "base.obj": "8e761e6624b8f54536409135d1636da63b32486a90d4897f84e121d144f6fb4c",
+    "asian-male-young.target": "ed2e8c191cb6b87b4a2d97c80486acb2604fa549316c7aa2a738a5d5a14334dc",
+    "caucasian-male-young.target": "70e228ba7164737dae664454394536fc5935fa48d333c1a97d77e2dc6eacc5f5"
+  },
+  "references": {
+    "front.png": "5d69d3c808a55954cafdb2fc80007090739af358c6f83873028c40054b411cd1",
+    "side.png": "5754110749095ab4bfca7c33b5c053f13fa970c19de2b858d5249e84f6075879",
+    "closed.png": "336b5450c4b0931c3fbe7ad0084e1735dec3828879aab9c9bf64963619440f7e"
+  }
+}

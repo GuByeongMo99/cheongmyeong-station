@@ -1,0 +1,202 @@
+<section class="cm" id="cover" hidden aria-labelledby="game-title">
+  <div class="flyleaf">
+    <div class="signal"><i></i><i></i><span>CHEONGMYEONG STATION</span></div>
+    <h1 id="game-title">청명역</h1>
+    <div class="story-name">두 번의 불빛</div>
+    <p>강이 도시를 삼킨 지 7년.<br>오늘, 동생의 수신기가 다시 울렸다.</p>
+    <div class="options">
+      <button id="play"><strong>이야기 시작</strong><small></small><kbd>Enter ↵</kbd></button>
+      <button id="wander">자유 탐색 <small>청명역과 강변</small></button>
+      <button id="find-survivor">한도윤 살펴보기 <small>청명역 시설반</small></button>
+      <button id="cruise">노을 항해 <small>해솔호로 바로 출발</small></button>
+      <button id="restart" hidden>새 이야기</button>
+    </div>
+    <div id="overwrite" hidden>
+      <p>저장된 이야기와 수첩 사진을 지우고 처음부터 시작할까요?</p>
+      <div class="cm-actions"><button id="never">취소</button><button id="again">처음부터 시작</button></div>
+    </div>
+  </div>
+  <div class="colophon"><span>청명선　/　1번 출구</span><span id="store-notice">진행 상황은 이 기기에 자동 저장됩니다</span></div>
+</section>
+<section class="cm" id="overlay" hidden aria-label="여행 수첩과 목표">
+  <button id="objective" aria-label="수첩 펼치기" aria-keyshortcuts="Tab">
+    <small><i></i><span id="chapter"></span><kbd>Tab</kbd></small>
+    <strong id="task"></strong>
+    <span id="course">
+      <svg viewBox="0 0 24 24" id="bearing-arrow" aria-hidden="true"><path d="m12 2 8 19-8-5-8 5Z"/></svg>
+      <span id="course-name"></span> <span id="course-range"></span>
+    </span>
+  </button>
+  <div id="field-tools">
+    <button id="field-view" aria-keyshortcuts="v F4" title="1인칭과 3인칭 전환 V"><span aria-live="polite">1인칭</span><kbd>V</kbd></button>
+    <button id="field-torch" aria-label="손전등" aria-pressed="false" title="손전등 F"><svg viewBox="0 0 24 24"><path d="m4 2 1 5 4 4v10h6V11l4-4 1-5Z M5 7h14m-7 6v2"/></svg><kbd>F</kbd></button>
+    <button id="field-zoom" aria-label="관찰 배율" title="확대 Z"><svg viewBox="0 0 24 24"><circle r="7" cx="10" cy="10"/><path d="m15 15 6 6 M7 10h6m-3-3v6"/></svg><span>1×</span><kbd>Z</kbd></button>
+  </div>
+  <div id="route-pointer" hidden><div></div></div>
+  <div id="crosshair" hidden></div>
+  <div id="trainer" hidden></div>
+  <button id="interact" hidden><kbd>Space</kbd><span></span></button>
+  <div id="caption" role="status" hidden></div>
+</section>
+<button class="cm" id="backpack" title="처음 화면으로 (Tab)" hidden>처음 화면 <kbd>Tab</kbd></button>
+<button class="cm" id="free-view" aria-keyshortcuts="F4" title="1인칭과 3인칭 전환 F4" hidden><span aria-live="polite">1인칭</span><kbd>F4</kbd></button>
+<section class="cm" id="portrait" hidden role="dialog" aria-modal="true" aria-labelledby="outfit-title">
+  <div id="outfit-stage"></div>
+  <div id="outfit-bio">
+    <div class="signal"><i></i><i></i><span>청명역 시설반</span></div>
+    <h2 id="outfit-title">한도윤</h2>
+    <small>드래그로 회전　·　휠로 확대</small>
+  </div>
+  <button id="outfit-close" aria-keyshortcuts="Escape">돌아가기 <kbd>Esc</kbd></button>
+  <div class="cm-actions">
+    <button id="outfit-play">이야기 시작</button>
+    <button id="outfit-frame" aria-keyshortcuts="z"><span id="outfit-next">전신</span> <kbd>Z</kbd></button>
+  </div>
+</section>
+<section class="cm cm-modal" id="journal" role="dialog" aria-modal="true" aria-labelledby="journal-title" hidden>
+  <div class="notebook">
+    <div class="cm-line"><div class="signal"><i></i><i></i><span>청명역　/　수첩</span></div><button id="journal-close" class="leave">닫기 <kbd>Tab</kbd></button></div>
+    <h2 id="journal-title"></h2>
+    <p id="journal-note"></p>
+    <div class="cm-line memory-head"><b>관찰 기록 <span id="count"></span></b><small id="photo-help">4배로 확대해 화면 가운데에 담기</small></div>
+    <div id="contact-sheet" aria-label="수첩 속 사진" hidden></div>
+    <small id="photo-status" role="status"></small>
+    <div id="memories"></div>
+    <div id="book-pass" hidden>승선권 두 장　·　강나루 → 청명역　　10:15　/　해솔호</div>
+    <div class="cm-keys">
+      <span><kbd>WASD</kbd> 이동</span><span><kbd>Shift</kbd> 달리기</span><span><kbd>클릭</kbd> 시선 고정</span><span><kbd>Esc</kbd> 마우스 놓기</span>
+      <span><kbd>Space</kbd> 조사</span><span><kbd>F</kbd> 손전등</span><span><kbd>Z</kbd> 확대</span><span><kbd>M</kbd> 소리</span><span><kbd>H</kbd> 안내 숨기기</span>
+      <span><kbd>Q E</kbd> 좌우 시선</span><span><kbd>PgUp PgDn</kbd> 상하 시선</span><span><kbd>C</kbd> 몸 낮추기</span><span><kbd>V</kbd> 1인칭 · 3인칭</span><span><kbd>F2</kbd> 품질</span><span><kbd>F3</kbd> FPS</span>
+    </div>
+    <div class="finger-help">왼쪽 원으로 걷고 화면을 밀어 둘러보세요. 물건 가까이에서 행동 버튼을 누르세요.</div>
+    <div class="cm-actions small">
+      <button id="resume-story">계속 걷기</button><button id="book-sail" hidden>해솔호 타기</button><button id="book-pier" hidden>강나루 산책</button><button id="review-log">장부 보기</button><button id="to-checkpoint">마지막 저장 지점</button><button id="menu-return">처음 화면</button>
+    </div>
+    <div class="cm-actions small settings">
+      <button id="field-guide"></button><button id="field-audio"></button><button id="field-quality"></button><small id="time-played"></small>
+    </div>
+  </div>
+</section>
+<section class="cm cm-modal" id="album" role="dialog" aria-modal="true" aria-labelledby="print-title" hidden>
+  <article class="print">
+    <div class="cm-line"><div class="signal"><i></i><i></i><span id="print-no"></span></div><button class="leave" id="album-close">수첩으로 <kbd>Esc</kbd></button></div>
+    <img id="print-image" alt="">
+    <div class="cm-line photo-caption">
+      <button id="print-prev" class="leave" aria-label="이전 사진">←</button>
+      <div><h2 id="print-title"></h2><p id="print-note"></p></div>
+      <button id="print-next" class="leave" aria-label="다음 사진">→</button>
+    </div>
+  </article>
+</section>
+<section class="cm cm-modal" id="ledger" role="dialog" aria-modal="true" aria-labelledby="record-title" hidden>
+  <article class="leaf">
+    <div class="cm-line"><small>청명역 임시 구호소</small><b>인계용</b></div>
+    <h2 id="record-title">마지막 근무 일지</h2>
+    <div class="ruled">
+      <p>10시 15분　승강장 시계 정지. 마지막 배에 아이들을 태워 방송국으로 보냈다. 여울이가 끝까지 뒤를 돌아봤다.</p>
+      <p>비상 전원이 나갔다. 터널에 멈춘 <b>4107호</b> 운전실 오른쪽, 손잡이 사이에 <b>예비 퓨즈</b>가 하나 남아 있다.</p>
+      <p><b>B-17</b> 회로 두 개를 다 잇고 <b>1번 출구</b>로 올라가면 강변 송신기를 쓸 수 있다.</p>
+    </div>
+    <div class="pencil">기다릴게. 시계가 멎은 시각에 점 하나만 찍어.<br>끝에서 한 자리 앞에. 그리고 늘 하던 대로 두 번.<br><span>여울</span></div>
+    <button id="ledger-close">기록 접기 <kbd>Space</kbd></button>
+  </article>
+</section>
+<section class="cm cm-modal" id="switchroom" role="dialog" aria-modal="true" aria-labelledby="box-title" hidden>
+  <div class="cabinet">
+    <div class="cm-line"><h2 id="box-title">B-17　비상 배전함</h2><button class="leave" id="fuse-close">닫기 <kbd>Esc</kbd></button></div>
+    <p id="box-instructions">회전판을 돌려 두 출력을 모두 연결하세요. 끊어진 선이 없어야 합니다.</p>
+    <div class="cm-line gear">
+      <div class="cm-input"><span>입력</span><em></em></div>
+      <div id="board" aria-label="배전함 회전판"></div>
+      <div class="cm-out"><span id="line-a"><em></em>조명</span><span id="line-b"><em></em>출구</span></div>
+    </div>
+    <div class="cm-line"><strong id="connections" role="status"></strong><button id="hint">한 곳 맞추기 <kbd>?</kbd></button></div>
+    <div class="cm-keys"><span><kbd>방향키</kbd> 선택</span><span><kbd>Space</kbd> 회전</span><span>회전판을 직접 눌러도 됩니다</span></div>
+  </div>
+</section>
+<section class="cm" id="scope" hidden aria-labelledby="scope-title">
+  <div id="sight">
+    <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="36" stroke-dasharray=".5 3.0343"/><path d="M0 50h26m48 0h26M50 0v26m0 48v26m-4 24h8m-8-96h8M2 46v8m96-8v8"/><circle cx="50" cy="50" r="19"/><circle cx="50" cy="50" r="1"/></svg>
+    <span id="find-tower"></span>
+  </div>
+  <div class="scope-strip">
+    <b id="scope-title">1번 출구　/　비상 교신소</b>
+    <button class="leave" id="scope-close">내려놓기 <kbd>Esc</kbd></button>
+  </div>
+  <div class="transmitter">
+    <div class="cm-line"><div><strong id="hz"></strong> MHz</div><div id="strength"></div><span id="level"></span></div>
+    <div class="cm-line tuning">
+      <button id="minus" aria-label="주파수 낮추기">−</button>
+      <input id="dial" type="range" step="1" aria-label="주파수 맞추기">
+      <button id="plus" aria-label="주파수 높이기">+</button>
+      <button id="pulse">송신 <span></span> <kbd>Space</kbd></button>
+    </div>
+    <div class="cm-line"><span id="listen"></span><button id="radio-hint">도움</button></div>
+  </div>
+</section>
+<section class="cm" id="coda" hidden>
+  <div id="subtitle" aria-live="polite"></div>
+  <div id="credit" hidden><div class="signal"><i></i><i></i></div><strong>두 번의 불빛</strong><small id="coda-note"></small></div>
+  <button id="put-out" hidden>해솔호 타기 <kbd>B</kbd></button>
+  <button id="walk-on">계속 걷기 <kbd>Enter</kbd></button>
+</section>
+<section id="afloat" class="cm" hidden aria-label="해솔호 조종">
+  <div id="pilothouse">
+    <button id="open-chart" aria-label="항로와 운항 방법 보기">
+      <span class="signal"><i></i><i></i><span id="which-bank">해솔호 07</span><kbd>Tab</kbd></span>
+      <b id="light-name"></b>
+      <span id="piloting"><i id="rudder"></i><span id="passage"></span><span id="knots"></span></span>
+    </button>
+    <div class="at-helm">
+      <button id="walk-pier" hidden>선착장 산책 <kbd>B</kbd></button>
+      <button id="auto-sail">자동 운항 <kbd>Space</kbd></button>
+      <button id="aft-camera">외부 시점 <kbd>C</kbd></button>
+      <button id="center-sail">정면 <kbd>R</kbd></button>
+      <button id="lens-sail">확대 <kbd>Z</kbd></button>
+    </div>
+    <button id="whistle" aria-label="기적 울리기">기적 <kbd>E</kbd></button>
+    <button id="touch-pair" hidden><kbd>Space</kbd><span id="action-pier">승선권 살펴보기</span></button>
+    <div id="shoal" hidden></div>
+    <div id="sail-tips"></div>
+  </div>
+  <div id="callsign" role="status" hidden></div>
+  <div id="cross-fade"></div>
+  <div id="roll-call" hidden>
+    <div class="signal"><i></i><i></i><span>청 명 역　 /　 강 나 루</span></div>
+    <h2>두 번의 불빛</h2>
+    <p id="both-banks"></p>
+    <div class="cm-actions"><button id="first-boat">선착장에 내리기 <kbd>Enter</kbd></button><button id="land">청명역 다시 걷기</button><button id="rerun">다시 출항</button> <button id="see-river">강 바라보기</button></div>
+  </div>
+</section>
+<section class="cm cm-modal" id="keepsake" hidden role="dialog" aria-modal="true" aria-labelledby="next-departure">
+  <div class="stubs">
+    <article>
+      <div class="cm-line"><span>해솔호　 /　 07　 ·　 첫 배</span><b>승선권　2매</b></div>
+      <div class="route-pair">강나루 <small>→</small> 청명역</div>
+      <div class="cm-line"><time id="next-departure">10:15</time><strong>창가 01 · 02</strong></div>
+      <footer><span>강나루 여객선</span><span>No. 000712</span></footer>
+      <i>승선</i>
+    </article>
+    <h2>내일은 나란히</h2>
+    <p>“표를 두 장 샀어. 이번엔 내가 창가에 앉아도 되지?”</p>
+    <div class="cm-actions"><button id="pocket"><span id="pocket-label">수첩에 넣기</span> <kbd>Enter</kbd></button><button id="pocket-leave">청명역 다시 걷기</button></div>
+  </div>
+</section>
+<section id="chart" class="cm cm-modal" role="dialog" aria-modal="true" aria-labelledby="chart-name" hidden>
+  <div class="notebook">
+    <div class="cm-line"><div class="signal"><i></i><i></i><span>해솔호　 /　 항해 일지</span></div><button id="close-chart" class="leave">닫기 <kbd>Tab</kbd></button></div>
+    <h2 id="chart-name">강나루 선착장까지</h2>
+    <canvas id="waterways" width="1240" height="540" aria-label="해솔호의 현재 위치와 다섯 안내 지점"></canvas>
+    <p id="tide-report"></p>
+    <div class="cm-keys">
+      <span><kbd>W</kbd> 가속</span><span><kbd>S</kbd> 감속 후 후진</span><span><kbd>A D</kbd> 방향</span><span><kbd>Space</kbd> 자동 운항</span>
+      <span><kbd>C</kbd> 시점</span><span><kbd>R</kbd> 정면</span><span><kbd>Z</kbd> 확대</span><span><kbd>E</kbd> 기적</span><span><kbd>H</kbd> 안내</span><span>화면을 끌어 둘러보기</span>
+    </div>
+    <div class="finger-help">왼쪽 원으로 운전하고 화면을 밀어 둘러보세요. 자동 운항 중에도 직접 조종할 수 있습니다.</div>
+    <div class="cm-actions">
+      <button id="return-deck">운항 계속</button><button id="last-buoy">마지막 등표로</button>
+      <button id="cruise-again" hidden>다시 출항</button><button id="pier-chart" hidden>선착장에 내리기</button><button id="shore-leave">역으로 돌아가기</button><button id="harbour-menu">처음 화면</button>
+    </div>
+    <div class="cm-actions settings"><button id="tide-volume"></button><button id="tide-quality"></button><button id="steady-deck"></button></div>
+  </div>
+</section>

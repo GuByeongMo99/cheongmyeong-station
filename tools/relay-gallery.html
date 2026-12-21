@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>청명역 · 두 번의 불빛</title>
+<style>
+:root{--bg:#101616;--ink:#f2efe5;--amber:#f2cc90;--hint:#b1bcb9;--line:#374443;--m:clamp(20px,5vw,96px);--t:clamp(32px,6vw,85px);color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.72 "Pretendard","Malgun Gothic",sans-serif;letter-spacing:-.026em;word-break:keep-all;overflow-wrap:anywhere}
+button,select{color:inherit;font:inherit;cursor:pointer;letter-spacing:inherit}
+a{color:inherit;text-decoration:none}a:hover{color:var(--amber)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:4px}
+figure,h1,h2,h3,p{margin:0}
+main,footer,.bar{width:min(100%,1700px);margin:auto;padding:0 var(--m)}
+.bar{display:flex;align-items:center;gap:22px;height:70px;justify-content:space-between;border-bottom:1px solid var(--line)}
+.logo{white-space:nowrap;font-weight:bold;letter-spacing:.17em;display:flex;align-items:center;gap:14px}
+.glyph{display:inline-block;width:18px;height:17px;border-left:5px solid var(--amber);border-right:5px solid var(--amber)}
+nav{display:flex;align-items:center;gap:clamp(18px,2.9vw,45px);font-size:14px;color:#cad3ce;white-space:nowrap}
+.hero{position:relative;isolation:isolate;min-height:clamp(570px,45vw,810px);margin:0 calc(-1*var(--m));display:flex;align-items:flex-end;background:#152425}
+.hero>img,.hero:after{position:absolute;z-index:-1;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 51%}
+.hero:after{content:"";background:linear-gradient(0deg,#101616 0%,#0b161583 28%,transparent 72%),linear-gradient(90deg,#0c1816bc,transparent 62%)}
+.hero>div{padding:25px var(--m) clamp(26px,5.8vw,96px);max-width:770px}
+.eyebrow{font-size:13px;letter-spacing:.13em;color:var(--amber);font-weight:bold}
+h1,h2{font-family:"Noto Serif KR","Batang","Malgun Gothic",serif;font-weight:500;letter-spacing:-.05em;line-height:1.28}
+h1{font-size:clamp(50px,6.7vw,107px);margin:10px 0 14px;text-shadow:0 2px 25px #0007}
+h2{font-size:clamp(31px,3vw,48px);margin:6px 0 13px}
+h3{font-size:18px}
+.hero p{font-size:clamp(17px,1.42vw,23px);line-height:1.7;text-shadow:0 1px 14px black}
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:23px}
+.action{display:inline-flex;align-items:center;justify-content:center;gap:16px;font-size:14px;padding:11px 19px;border:1px solid #89928da1;color:#f8f4eb;background:#112220b8;border-radius:4px;font-weight:650}
+.action:first-child{background:var(--amber);color:#171c19;border-color:var(--amber)}
+.action:hover{background:#fcdfad;color:#192020;border-color:#fcdfad}
+section{padding:var(--t) 0;border-bottom:1px solid var(--line)}
+.heading{display:flex;gap:26px;justify-content:space-between;align-items:end;margin-bottom:25px}
+.heading .actions{flex-shrink:0;padding-bottom:4px}
+.hint,figcaption{font-size:15px;color:var(--hint)}
+video{width:100%;max-height:78vh;display:block;background:#0c1011;object-fit:contain;aspect-ratio:16/9}
+div.media{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+figcaption{padding:12px 0;display:flex;justify-content:space-between;align-items:baseline;gap:9px}
+figcaption b{color:var(--ink);font-size:16px}
+figcaption a{text-decoration:underline;text-underline-offset:4px;text-decoration-color:#6e7d75;white-space:nowrap}
+.shot{position:relative;margin:0;display:block;background:#1b2524;cursor:zoom-in;padding:0;border:none;width:100%}
+.shot img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.shot span{position:absolute;right:13px;top:13px;border:1px solid #faf8ef54;width:34px;height:34px;background:#0a121385;color:white;font-size:22px;line-height:30px;border-radius:50%}
+.art{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:25px 24px}
+.art figcaption{display:block;padding-top:9px}
+.art figcaption em{font-style:normal;color:var(--amber);font-variant-numeric:tabular-nums;margin-right:13px;font-size:12px;letter-spacing:.03em}
+.art figcaption p{margin:2px 0 0 32px}
+.art i{font-style:normal}
+.shelf{display:flex;gap:4px;flex-wrap:wrap}
+.shelf button,dialog button{border:1px solid #526461;font-size:14px;padding:7px 15px;background:#182120;border-radius:4px;white-space:nowrap}
+.shelf [aria-pressed=true],.shelf button:hover,dialog button:hover{background:#eed3a0;color:#1b2423}
+.matrix{overflow-x:auto;margin:20px 0 14px}
+table{font-variant-numeric:tabular-nums;width:100%;border-collapse:collapse;white-space:nowrap}
+th,td{text-align:right;padding:14px 15px;font-size:14px;border-bottom:1px solid #32403e}
+th{font-size:13px;color:var(--hint);font-weight:500;background:#1b2525}
+tr>:first-child{text-align:left}
+tbody tr:hover{background:#172322}
+td strong{font-size:17px;color:var(--amber)}
+.chart{margin:32px 0;padding:25px 0;border-block:1px solid var(--line)}
+.chart .heading{align-items:center;margin:0 0 20px}
+#segments{display:grid;gap:12px}
+#segments>div{display:grid;grid-template-columns:160px 1fr 100px;gap:16px;align-items:center;font-size:14px}
+#segments span{height:10px;background:#233332;display:block;position:relative}
+#segments i{display:block;position:absolute;top:0;left:0;height:100%;background:#9dcabd}
+#segments i+ i{background:#edc78e;height:4px;top:3px}
+#segments small{text-align:right;font-size:14px;font-variant-numeric:tabular-nums}
+#striplabels{display:flex;gap:18px;color:var(--hint);margin:20px 0 5px;font-size:13px}
+#striplabels b{display:inline-block;height:10px;width:15px;margin-right:6px;background:#9dcabd}
+#striplabels span+span b{height:4px;background:var(--amber);vertical-align:middle}
+#narrative{font-size:14px;color:#cdd4cd}
+.rules{display:grid;grid-template-columns:1fr 1fr;gap:32px 56px;margin:18px 0 25px}
+.rules p{font-size:15px;color:var(--hint);margin-top:7px}
+.links{display:flex;gap:10px 23px;flex-wrap:wrap;margin-top:28px}
+.links a{text-decoration:underline;text-underline-offset:4px;color:var(--amber);font-size:14px}
+footer{color:var(--hint);font-size:13px;display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap;padding-top:32px;padding-bottom:48px}
+dialog{max-width:100vw;width:100vw;height:100dvh;max-height:100dvh;padding:12px;background:#080e0ff5;color:var(--ink);border:0}
+dialog[open]{display:flex;align-items:center;flex-direction:column;justify-content:center}
+dialog::backdrop{background:#060b0b}
+dialog img{max-width:100%;max-height:calc(100dvh - 100px);object-fit:contain;min-height:0}
+dialog div{display:flex;align-items:center;gap:13px;padding-top:10px;justify-content:center;width:100%}
+dialog b{padding:0 12px;min-width:114px;text-align:center}
+body:has(dialog[open]){overflow:hidden}
+#allShots[hidden],.art figure[hidden]{display:none}
+@media(max-width:980px){.heading{display:block}.heading .actions,.heading .shelf{margin-top:15px}.hero{min-height:520px}.hero>div{padding-bottom:35px}div.media{grid-template-columns:1fr}video{max-height:none}.art{gap:17px 14px}#perf .chart .heading{margin-bottom:16px}}
+@media(max-width:680px){.bar{height:auto;gap:10px;align-items:flex-start;flex-direction:column;padding-block:12px}.logo{font-size:14px}.glyph{height:13px;width:15px;border-width:4px}nav{gap:22px;font-size:13px}.hero{min-height:490px}.hero>img{object-position:51% center}.hero:after{background:linear-gradient(0deg,#101616 0%,#0a1514ac 37%,transparent 87%)}.hero>div{width:100%;padding-top:130px;padding-bottom:15px}.hero p{font-size:16px}h1{font-size:47px}.eyebrow{font-size:12px}.action,.shelf button{padding:9px 12px;font-size:13px}.actions{gap:6px}.art,.rules{grid-template-columns:1fr}.art figcaption p{margin-left:0}.art{gap:18px}.rules{gap:20px}.hint,figcaption{font-size:14px}th,td{padding:9px;font-size:13px}td strong{font-size:14px}.matrix{margin-inline:calc(-1*var(--m));padding-inline:var(--m)}#segments>div{grid-template-columns:95px 1fr 80px;font-size:12px;gap:8px}#segments small{font-size:12px}dialog{padding:6px}dialog div{gap:5px}dialog b{min-width:0;font-size:13px;padding:0 3px}dialog button{font-size:12px;padding:7px 11px}.chart{padding-block:18px}.links{gap:8px 15px}}
+@media(max-width:370px){.hero h1{font-size:42px}nav{gap:15px}.shelf button{padding:7px 9px}.action{font-size:12px;padding:8px;gap:5px}.hero p{font-size:15px}.hint{font-size:13px}}
+@media(max-width:1140px){
+.matrix{margin:22px 0 18px;padding:0;overflow:visible}
+table{display:block;white-space:normal}
+thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+tbody{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+tbody tr{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px 3px;border:1px solid #344341;border-radius:5px;background:#142020;padding:14px 17px 15px}
+td{border:none;text-align:left;padding:0;font-size:14px;grid-column:span 2;white-space:nowrap}
+td:first-child{grid-column:span 3;font-size:16px;font-weight:600}
+td:nth-child(2){grid-column:span 3;text-align:right;color:#c1d8d3}
+td:nth-child(4){text-align:center}td:nth-child(5){text-align:right}
+td:nth-child(n+3):nth-child(-n+5){color:var(--hint);font-size:13px}
+td:nth-child(5):after{content:" 초"}
+td:nth-child(n+6){border-top:1px solid #354846;padding:7px 0 0;line-height:1.6}
+td:nth-child(n+6)::before{content:attr(data-label);display:block;color:#a9bdb9;font-size:12px}
+td:nth-child(3n+7){text-align:center}
+td:nth-child(3n+8){text-align:right}
+td strong{font-size:16px}
+}
+@media(max-width:715px){tbody{grid-template-columns:1fr}}
+@media(max-width:390px){tbody tr{padding:12px}td:nth-child(n+6)::before{font-size:11px}}
+.timings{border-bottom:1px solid var(--line);padding:0 0 26px;margin-bottom:28px}
+.timings summary{cursor:pointer;color:var(--amber);font-size:16px}
+.timings .hint{margin-top:12px;max-width:78em}
+.timings .heading{margin:21px 0 7px}
+#times{display:grid;max-height:400px;overflow-y:auto;font-variant-numeric:tabular-nums}
+#times>div{display:grid;grid-template-columns:1.3fr 1fr 1fr;border-bottom:1px solid #283737;text-align:right;padding:7px 15px;font-size:14px}
+#times>div:first-child{position:sticky;top:0;color:#bfcecb;background:#1b2727;font-weight:600}
+#times>div:nth-child(2){color:var(--amber);font-weight:bold}
+#times span:first-child{text-align:left}
+@media(max-width:520px){#times>div{padding:6px 8px;font-size:12px}.timings summary{font-size:14px}}
+.reruns{margin-top:14px;font-size:14px;font-variant-numeric:tabular-nums}
+.reruns>div{display:grid;grid-template-columns:1.3fr repeat(3,1fr);text-align:right;padding:8px 14px;border-bottom:1px solid #273939}
+.reruns>div:first-child{color:#b8cecb;background:#1b2727;font-weight:600}
+.reruns>div:nth-child(3),.reruns>div:nth-child(4){color:var(--amber)}
+.reruns span:first-child{text-align:left}
+@media(max-width:560px){.reruns>div{padding:7px 4px;font-size:12px;grid-template-columns:1.05fr 1fr 1fr 1.05fr}}
+</style></head>
+<body>
+<header class="bar"><div class="logo"><span class="glyph"></span>청명역</div><nav><a href="#films">영상</a><a href="#still">장면 보기</a><a href="#perf">실행 결과</a><a href="#files">파일</a></nav></header>
+<main>
+<div class="hero"><img src="shots/platform.jpg" alt="덩굴이 내려온 천장과 빛이 닿는 승강장"><div>
+<div class="eyebrow">청명역 　/　 1인칭 탐험</div>
+<h1>두 번의 불빛</h1>
+<p>강이 도시를 삼킨 지 7년.<br>오늘, 동생의 수신기가 다시 울렸다.</p>
+<div class="actions"><a class="action" href="../../index.html">게임 시작하기　→</a><a class="action" href="../workshop/index.html">소품 3D 비교</a><a class="action" href="Cheongmyeong-Windows-x64.zip" download>윈도우판 받기</a></div>
+</div></div>
+<section id="films"><div class="heading"><div><div class="eyebrow">01　/　영상</div>
+<h2>승강장에서 강나루까지</h2>
+<p class="hint">게임 속 카메라로 촬영한 90초 영상과, 이전 모형과 새 모형을 나란히 돌려 보는 36초 영상입니다.</p></div></div>
+<div class="media"><figure><video controls preload="none" poster="shots/flight.jpg" playsinline aria-label="청명역 소개 영상" src="Cheongmyeong-Two-Lights.mp4"></video>
+<figcaption><span><b>두 번의 불빛</b>　90초 · 소리 있음</span><a href="Cheongmyeong-Two-Lights.mp4">영상 열기</a></figcaption></figure>
+<figure><video controls preload="none" poster="../workshop/poster.jpg" playsinline aria-label="수정 전후 소품 회전 영상" src="../workshop/Cheongmyeong-Comparison.mp4"></video>
+<figcaption><span><b>소품 여덟 가지</b>　36초 · 무음</span><a href="../workshop/Cheongmyeong-Comparison.mp4">영상 열기</a></figcaption></figure></div>
+<p class="hint">소품 비교 화면에서는 양쪽을 한꺼번에 돌릴 수 있습니다. P를 누르고 눈에 띄는 부분을 짚은 다음 S를 누르면 표시한 곳이 담긴 사진 한 장을 저장합니다.</p>
+<div class="links"><a href="../workshop/index.html#harbour">나루 라디오</a><a href="../workshop/index.html#chest">공구함</a><a href="../workshop/index.html#receiver">여울의 수신기</a><a href="../workshop/index.html#station">교신소</a><a href="../workshop/index.html#ration">구호 상자</a><a href="../workshop/index.html?field#locker">게임 화면 비교</a></div>
+</section>
+<section id="still">
+<div class="heading"><div><div class="eyebrow">02　/　장면</div><h2>길을 따라 남긴 사진</h2>
+<p class="hint">게임에서 같은 장소를 찾아볼 수 있습니다. 사진을 누르면 크게 열리고 좌우 방향키로 넘길 수 있습니다.</p></div>
+<div class="shelf" id="filters" role="group" aria-label="구간 선택"><button aria-pressed="true">전체</button><button aria-pressed="false">지하역</button><button aria-pressed="false">강변</button><button aria-pressed="false">항해</button></div></div>
+<div class="art" id="allShots"></div></section>
+<dialog aria-labelledby="plateTitle"><img alt=""><div><button id="left" aria-label="이전 사진">←</button><b id="plateTitle"></b><button id="right" aria-label="다음 사진">→</button><button id="exit">닫기</button></div></dialog>
+<section id="perf"><div class="heading"><div><div class="eyebrow">03　/　실행 결과</div>
+<h2>같은 길에서 잰 프레임</h2>
+<p class="hint">윈도우 11 · Ryzen 7 7800X3D · 메모리 32 GB · WebView2 <span id="runtime"></span></p></div></div>
+<p>지하역에서는 손전등을 켜고 침수된 터널을 왕복했습니다. 강변에서는 난간 너머를 확대하고, 배를 타고 강나루에 닿을 때까지 기록했습니다. 영상 녹화와 별도로 실행한 결과입니다.</p>
+<div class="matrix" tabindex="0" aria-label="프레임 측정 결과"><table><thead><tr>
+<th>구간</th><th>그래픽</th><th>화질</th><th>내부 해상도</th><th>초</th><th>게임 FPS</th><th>하위 1%</th><th>게임 50 ms 초과</th><th>표시 FPS</th><th>표시 하위 1%</th><th>표시 50 ms 초과</th>
+</tr></thead><tbody></tbody></table></div>
+<p class="hint">게임 FPS는 게임이 장면을 갱신하는 속도입니다. 표시 FPS는 PresentMon으로 이 게임의 그래픽 프로세스에서 윈도우가 표시한 화면 수를 따로 세어 구했습니다. 측정하지 못한 값은 ‘—’로 표시했습니다. 하위 1%는 가장 느린 1%의 평균 시간을 FPS로 환산한 값입니다.</p>
+<p class="hint" id="insight" style="margin-top:10px"></p>
+<div class="chart"><div class="heading"><h3>어디에서 느려졌을까</h3><div class="shelf" id="choice" role="group" aria-label="측정 구간 선택"></div></div>
+<div id="segments"></div><div id="striplabels"><span><b></b>평균 게임 FPS</span><span><b></b>하위 1% FPS</span></div>
+<p id="narrative" aria-live="polite"></p></div>
+<details class="timings" id="drawMeasure"><summary>소품을 바꾸면 장면을 그리는 시간이 얼마나 달라질까</summary>
+<p class="hint">같은 Chrome에서 이전판과 개선안을 함께 열고, 카메라 24곳에서 두 게임을 번갈아 그렸습니다. 매 회차 그리는 순서도 바꿨습니다. 각 위치에서 화면을 여러 장 연속으로 그리고 GPU가 끝낼 때까지 기다려 장당 시간을 계산했습니다.</p>
+<div class="heading"><h3>한 장을 그리는 시간</h3><div class="shelf" id="chip" role="group" aria-label="그래픽 선택"><button aria-pressed="true">RTX 5080</button><button aria-pressed="false">내장 Radeon</button></div></div>
+<div id="times" tabindex="0" role="table" aria-label="소품 교체 전후 장면 처리 시간"></div>
+<p class="hint" style="margin-top:14px" id="comparisonInfo" aria-live="polite"></p>
+<p class="hint">수치가 작을수록 빠릅니다. 준비 구간을 뺀 여덟 묶음의 중앙값을 사용했습니다. 전체 게임의 무대와 소품, 그리는 방법의 변경분을 포함합니다. 작은 차이에는 기기 상태에 따른 오차가 있습니다. 실제 표시 속도는 위의 윈도우 시험을 참고하세요.</p>
+</details>
+<details class="timings" id="repeatMeasure"><summary>내장 그래픽으로 게임을 네 번 더 실행했습니다</summary>
+<p class="hint">화면 밖의 시험 창에서 두 버전의 EXE를 하나씩 다시 실행했습니다. 두 번째 쌍은 실행 순서를 바꿨습니다. 1280 × 720 창에서 960 × 540으로 그리는 성능 모드를 썼습니다. 네 번 모두 같은 64초 왕복 코스에 손전등과 침수 터널이 포함됩니다.</p>
+<div class="reruns" id="reruns" role="table" aria-label="내장 그래픽 반복 시험"></div>
+<p class="hint" id="variance"></p>
+<p class="hint">두 버전을 한 브라우저에 함께 띄우면 내장 그래픽에서 개선판이 더 느렸습니다. 실행 파일을 하나씩 켜서 반복한 시험에서는 차이가 작았습니다. 시험 방식과 실행 시점에 따라 결과가 달라 소품만의 영향은 분리하기 어렵습니다. 이 PC의 내장 그래픽에서는 60 FPS를 유지하지 못했습니다.</p></details>
+<div class="rules"><div><h3>거리와 빛에 따른 디테일</h3>
+<p>손잡이와 안테나, 주파수 눈금은 멀리서도 남깁니다. 화면을 채우는 크기에 따라 네 단계 중 하나로 그리며, 렌즈나 해상도를 바꾸면 즉시 다시 고릅니다. 물에 비친 모형도 별도로 판단합니다.</p></div>
+<div><h3>손전등과 수면</h3><p>시선, 빛과 지형 상태가 같으면 반사 영상과 그림자를 다시 씁니다. 물결은 계속 움직입니다. 터널에서 화질을 바꿨다가 돌아오고 열두 번 위치를 옮긴 뒤에도 기준 화면과 같은지 검사했습니다.</p></div>
+<div><h3>게임 진행</h3><p id="tested"></p></div>
+<div><h3>시험 환경과 한계</h3><p>한 대의 PC에서 얻은 결과입니다. 화면 밖에서 실행한 내장 그래픽 시험과 창을 띄운 외장 그래픽 시험은 조건이 다릅니다. 터치 입력은 브라우저로 모의했습니다. 멀리 있는 건물은 외벽과 옥상까지 만들었으며 시내 건물 안으로 들어갈 수는 없습니다.</p></div></div>
+<div class="links"><a href="measurements.json">측정 수치</a><a href="intervals.json.gz" download>프레임별 기록과 검사 결과</a><a href="tests.tap" download>자동 검사 로그</a><a href="film.json">소개 영상 정보</a><a href="../../tools/RELAY.md">측정 방법</a></div>
+</section>
+<section id="files"><div class="eyebrow">04　/　실행 파일</div><h2>청명역으로 돌아가기</h2>
+<div class="rules"><div><h3>윈도우판</h3><p>64비트 윈도우에서 압축을 풀고 Cheongmyeong.exe를 실행하세요. WebView2와 WebGL 2가 필요합니다. 개인용 테스트 버전이며 코드 서명은 하지 않았습니다.</p>
+<div class="actions"><a class="action" href="Cheongmyeong-Windows-x64.zip" download>윈도우판 받기　↓</a><a class="action" href="../../Cheongmyeong.exe" download>EXE만 받기</a></div></div>
+<div><h3>브라우저판</h3><p>Chrome이나 Edge에서 인터넷 없이 플레이할 수 있습니다. WASD로 걷고 Space로 조사합니다. F로 손전등을 켜고 Tab으로 수첩을 펼칩니다. 윈도우판과 브라우저판은 저장 공간이 따로 있습니다.</p>
+<div class="actions"><a class="action" href="../../index.html#story">이야기</a><a class="action" href="../../index.html#free">자유 탐색</a><a class="action" href="../../index.html#river">노을 항해</a></div></div></div>
+<div class="links"><a href="../workshop/index.html">소품 3D 비교</a><a href="../workshop/before-props.zip" download>소품 수정 전 보관본</a><a href="../../README.md">조작과 제작 기록</a><a href="../../THIRD_PARTY.md">자료 출처와 사용 조건</a><a href="#films">영상으로 돌아가기 ↑</a></div>
+</section></main>
+<footer><span id="version"></span><span>청명역　 · 　두 번의 불빛</span></footer>
+<script>
+const report=/*DATA*/;
+const $=id=>document.getElementById(id);
+$('runtime').textContent=report.runtime;
+$('version').textContent='v'+report.version+'　/　'+report.files['Cheongmyeong.exe'].slice(0,12);
+$('tested').textContent='자동 검사 '+report.nTests+'개를 통과했습니다. 압축을 푼 윈도우판에서 강나루까지 진행하고 마지막 기록을 다시 불러왔습니다. 자유 탐색 '+report.stations+'곳과 소품 비교 8종, 게임 속 촬영 위치 16곳도 확인했습니다.';
+const labels={
+platform:'무너진 벽 사이로',receiver:'여울의 수신기',stores:'청명 04',outpost:'임시 구호소',
+tunnel:'물이 차오른 터널',train:'멈춰 선 4107호',spare:'깨진 유리와 예비 퓨즈',box:'배전함 B-17',
+power:'다시 켜진 승강장',gate:'통행 금지',exit:'1번 출구',river:'물에 잠긴 고가도로',dial:'교신소의 주파수',
+bus:'고가도로 위의 버스',ferry:'기울어진 여객선',beacon:'강 건너 송신탑',
+cruise:'해솔호 출항',flight:'조타석에서 본 노을',cables:'교량 아래',sunset:'물에 그린 항적',arrival:'강나루 선착장',tickets:'표 두 장',last:'건너온 강'
+};
+const modal=document.querySelector('dialog'),keys=report.shots;
+const filters=[...$('filters').children],plate=modal.querySelector('img');
+const seq=i=>String(i+1).padStart(2,'0');
+let active=keys.slice(),current=keys[0];
+function show(name){
+  current=name;plate.src='shots/'+name+'.jpg';plate.alt=labels[name];
+  $('plateTitle').textContent=seq(keys.indexOf(name))+'　'+labels[name];
+  if(!modal.open)modal.showModal();
+}
+function move(n){show(active[(active.indexOf(current)+n+active.length)%active.length])}
+$('left').onclick=()=>move(-1);$('right').onclick=()=>move(1);$('exit').onclick=()=>modal.close();
+modal.addEventListener('click',e=>{if(e.target===modal)modal.close()});
+modal.addEventListener('keydown',e=>{if(e.key==='ArrowRight')move(1);if(e.key==='ArrowLeft')move(-1)});
+keys.forEach((key,i)=>{
+  const el=document.createElement('figure');
+  el.innerHTML='<button class="shot" aria-label="'+labels[key]+' 크게 보기"><img loading="lazy" width="2560" height="1440" src="shots/'+key+'.jpg" alt="'+labels[key]+'" style="height:auto"><span aria-hidden="true">+</span></button><figcaption><em>'+seq(i)+'</em><b>'+labels[key]+'</b></figcaption>';
+  el.firstChild.onclick=()=>show(key);$('allShots').append(el);
+});
+const choose=(buttons,i)=>buttons.forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+filters.forEach((button,index)=>button.onclick=()=>{
+  choose(filters,index);
+  active=keys.filter((k,i)=>index===0||index===(i<10?1:i<16?2:3));
+  Array.from($('allShots').children).forEach((el,i)=>el.hidden=!active.includes(keys[i]));
+});
+for(const clip of document.querySelectorAll('video'))clip.addEventListener('play',()=>{for(const other of document.querySelectorAll('video'))if(other!==clip)other.pause()});
+const titles={under:'지하역 FHD',river:'강변 FHD',uhd:'지하역 4K',eco:'내장 그래픽'};
+const part={platform:'승강장',stairs:'계단',tracks:'선로',flood:'침수 터널',torch:'열차와 손전등',return:'복귀'};
+const real=n=>Number.isFinite(n)?n.toFixed(1):'—';
+const perf=document.querySelector('tbody');
+function chart(i){
+  const test=report.results[i],set=test.by;
+  choose([...$('choice').children],i);
+  const max=Math.max(...set.map(([,s])=>s.fps));
+  const name=x=>part[x]||x;
+  $('segments').replaceChildren();
+  for(const [p,s] of set){
+    const row=document.createElement('div');
+    row.innerHTML='<div>'+name(p)+'</div><span><i style="width:'+(s.fps/max*100)+'%"></i><i style="width:'+(s.low/max*100)+'%"></i></span><small>'+real(s.fps)+' / '+real(s.low)+'</small>';
+    $('segments').append(row);
+  }
+  const slow=set.reduce((a,b)=>a[1].low<b[1].low?a:b);
+  const extra=test.present?.reported?' 윈도우에 표시된 화면은 '+test.present.displayChanges.toLocaleString('ko-KR')+'장이고, 표시 전 건너뛴 화면은 '+test.present.dropped+'장입니다. 전체 코스에서 실제 표시 간격은 최대 '+real(test.present.timing.max)+' ms였습니다.':' 윈도우의 실제 표시 속도는 이 결과에 포함되지 않았습니다.';
+  $('narrative').textContent='하위 1%가 가장 낮은 구간은 ‘'+name(slow[0])+'’입니다. 이 구간에서 게임의 프레임 간격은 최대 '+real(slow[1].max)+' ms였습니다.'+extra;
+}
+report.results.forEach((r,i)=>{
+  const p=r.present?.reported?r.present:null,t=r.all;
+  const card=/5080/.test(r.gpu)?'RTX 5080':/Radeon|AMD/i.test(r.gpu)?'내장 Radeon':r.gpu;
+  const tr=perf.insertRow();
+  for(const str of [r.course,card,r.quality,r.render.join(' × '),real(t.seconds),real(t.fps),real(t.low),t.over50+'회',real(p?.displayRate),real(p?.timing?.low),p?p.timing.over50+'회':'—'])tr.insertCell().textContent=str;
+  for(const [j,label] of ['게임 FPS','하위 1%','50 ms 초과','표시 FPS','하위 1%','50 ms 초과'].entries())tr.cells[j+5].dataset.label=label;
+  for(const j of [5,8]){
+    const a=tr.cells[j];if(a.textContent!=='—')a.innerHTML='<strong>'+a.textContent+'</strong>';
+  }
+  const button=document.createElement('button');
+  button.textContent=titles[r.id];button.onclick=()=>chart(i);$('choice').append(button);
+});
+const names={platform:'승강장',platformLight:'승강장과 손전등',platformDry:'승강장 반사 끔',puddle:'물에 비친 천장',stairs:'계단 위',stairsLamp:'형광등 아래',roof:'천장 역광',brokenWall:'무너진 벽',dark:'터널 안쪽',tunnelMirror:'터널 반사',tunnelDry:'터널 반사 끔',train:'멈춘 열차',towardGate:'터널에서 역 쪽',outpost:'임시 구호소',above:'출구 위',river:'강변',riverDry:'강변 반사 끔',bridge:'다리 4배',ferry:'여객선 4배',reply:'교신 직후',wake:'해솔호 출항',lookBack:'배에서 역 쪽',sunset:'노을 항해',evening:'선착장 야경'};
+const buttons=Array.from($('chip').children);
+function profile(chip){
+  const p=report.profiles[chip];
+  choose(buttons,chip==='rtx'?0:1);
+  const rows=$('times');rows.replaceChildren();
+  function append(label,before,after,head=false){
+    const row=document.createElement('div');row.setAttribute('role','row');
+    for(const s of [label,before,after]){
+      const el=document.createElement('span');el.setAttribute('role',head?'columnheader':'cell');
+      el.textContent=typeof s==='number'?s.toFixed(2)+' ms':s;row.append(el);
+    }
+    rows.append(row);
+  }
+  append('위치','수정 전','수정 후',true);
+  append('24곳 평균',p.before,p.after);
+  for(const [key,a,b] of p.views)append(names[key]||key,a,b);
+  $('comparisonInfo').textContent=p.width+' × '+p.height+'에서 측정했습니다. 전체 평균은 24곳에 같은 비중을 적용했습니다.';
+}
+buttons.forEach((b,i)=>b.onclick=()=>profile(i?'ig':'rtx'));
+profile('rtx');
+const display=id=>report.results.find(r=>r.id===id).present;
+const river=display('river'),fhd=display('under'),uhd=display('uhd');
+let note='4K 창과 작은 FHD 창은 윈도우가 화면을 표시하는 조건이 다를 수 있습니다.';
+if(uhd?.reported&&fhd?.reported&&uhd.displayRate>fhd.displayRate&&uhd.timing.low<fhd.timing.low)note+=' 이번 측정에서 4K는 평균 표시 속도가 높았지만 하위 1%는 FHD보다 낮았습니다.';
+if(river?.reported)note+=' 강변과 항해에서 표시 간격이 50 ms를 넘긴 횟수는 '+river.timing.over50+'회이고 가장 긴 간격은 '+real(river.timing.max)+' ms였습니다.';
+$('insight').textContent=note;
+const repeat=$('reruns');
+function addRun(list,header=false){
+  const row=document.createElement('div');
+  row.setAttribute('role','row');
+  for(const value of list){
+    const el=document.createElement('span');el.setAttribute('role',header?'columnheader':'cell');
+    el.textContent=value;
+    row.append(el);
+  }
+  repeat.append(row);
+}
+addRun(['실행 순서','평균 FPS','하위 1%','50 ms 초과'],true);
+for(const [i,{generation,all}] of report.reruns.entries()){
+  addRun([(i+1)+'　'+(generation==='before'?'수정 전':'수정 후'),real(all.fps),real(all.low),all.over50+'회']);
+}
+const band=kind=>{
+  const fps=report.reruns.filter(r=>r.generation===kind).map(r=>r.all.fps);
+  return real(Math.min(...fps))+'~'+real(Math.max(...fps))+' FPS';
+};
+$('variance').textContent='두 차례 측정한 평균 프레임은 수정 전 '+band('before')+', 수정 후 '+band('after')+'였습니다. 위쪽 성능표의 첫 시험에서 개선판은 '+real(report.results.find(r=>r.id==='eco').all.fps)+' FPS였습니다.';
+chart(0);
+</script>
+</body></html>

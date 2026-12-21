@@ -1,0 +1,29 @@
+#pragma code_page(65001)
+#include <windows.h>
+1 ICON ".work\\win\\station.ico"
+101 RCDATA "index.html"
+102 RCDATA ".work\\win\\probe.js"
+103 RCDATA ".work\\win\\notices.txt"
+1 VERSIONINFO
+ FILEVERSION 0,11,0,0
+ PRODUCTVERSION 0,11,0,0
+ FILEOS VOS_NT_WINDOWS32
+ FILETYPE VFT_APP
+ BEGIN
+   BLOCK "StringFileInfo"
+   BEGIN
+      BLOCK "041204B0"
+      BEGIN
+        VALUE "FileDescription", "청명역 · 두 번의 불빛\0"
+        VALUE "FileVersion", "0.11.0.0\0"
+        VALUE "InternalName", "Cheongmyeong\0"
+        VALUE "OriginalFilename", "Cheongmyeong.exe\0"
+        VALUE "ProductName", "청명역\0"
+        VALUE "ProductVersion", "0.11.0\0"
+      END
+   END
+   BLOCK "VarFileInfo"
+   BEGIN
+      VALUE "Translation", 0x412, 1200
+   END
+ END

@@ -1,0 +1,30 @@
+<details id="windows">
+ <summary>아파트 창문을 한 프레임씩 비교하기 · 41장</summary>
+ <p>한 칸은 오른쪽으로 2.2㎝입니다. 재생하거나 아래 막대를 움직여 보세요. 건물을 좌우로 끌면 양쪽에서 같은 창을 볼 수 있습니다.</p>
+ <div id="pulseControls">
+  <button type="button" id="walkMarks" class="btn" aria-pressed="false" aria-describedby="walkLegend" disabled><span aria-hidden="true"></span>깜박임 위치 표시</button>
+  <span id="walkLegend">연속 세 장을 비교해 가운데 한 장에서만 밝거나 어두워진 자리를 주황색으로 표시합니다.</span>
+ </div>
+ <div id="windowPair" aria-busy="true">
+  <figure>
+   <figcaption>수정 전 <b id="stepOld"></b></figcaption>
+   <div><canvas aria-label="수정 전 강 건너 아파트"></canvas></div>
+  </figure>
+  <figure>
+   <figcaption>수정 후 <b id="stepNew"></b></figcaption>
+   <div><canvas aria-label="수정 후 강 건너 아파트"></canvas></div>
+  </figure>
+ </div>
+ <div class="walkRail">
+  <div class="actions">
+   <button class="icon" id="walkLeft" aria-label="이전 프레임" disabled><svg width="20" height="20" style="transform:rotate(180deg)"><use href="#arrow"/></svg></button>
+   <button class="btn" id="walkPlay" disabled>재생</button>
+   <button class="icon" id="walkRight" aria-label="다음 프레임" disabled><svg width="20" height="20"><use href="#arrow"/></svg></button>
+  </div>
+  <input type="range" id="walkSlider" aria-label="아파트 이동 프레임" min="0" max="40" step="1" value="0" disabled>
+  <span id="walkFrame">읽는 중</span>
+  <button class="btn" id="walkZoom" aria-pressed="false" disabled>2배 확대</button>
+ </div>
+ <p id="walkExplanation"></p>
+ <p id="walkPulse"></p>
+</details>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>청명역 프레임 비교</title>
+<style>
+*{box-sizing:border-box}
+html,body{padding:0;margin:0;background:var(--background,#fff);color:var(--foreground,#171717);font:14px/1.45 var(--font-sans,system-ui),sans-serif;word-break:keep-all;font-variant-numeric:tabular-nums}
+body{--mut:var(--muted-foreground,#60666c);--avg:var(--chart-1,#087f73);--slow:var(--chart-2,#ba7929);--line:var(--border,#dedfe0)}
+header,nav,aside{display:flex;align-items:center;flex-wrap:wrap;gap:5px 12px}
+header{justify-content:space-between;margin:3px 0 13px}
+nav{gap:4px}
+button{border:1px solid var(--line);background:var(--background,#fff);color:var(--foreground,#171717);padding:5px 10px;border-radius:var(--radius,9px);font:inherit;font-size:12px;cursor:pointer}
+button:hover{background:var(--accent,#e8efed);color:var(--accent-foreground,#134043)}
+button[aria-pressed=true]{background:var(--primary,#1f292c);color:var(--primary-foreground,#fff);border-color:transparent}
+button:focus-visible{outline:2px solid var(--ring,#338b82);outline-offset:2px}
+aside,small,footer,.th{font-size:12px;color:var(--mut)}
+i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;background:var(--avg)}
+i.slow{background:var(--slow)}
+.row{display:grid;align-items:center;gap:10px;grid-template-columns:88px minmax(40px,1fr) 51px 51px 62px;text-align:right;padding:11px 0;border-bottom:1px solid var(--line)}
+.row.th{padding:1px 0 6px;white-space:nowrap}
+.row>*:first-child{text-align:left}
+.row b{font-weight:580;font-size:13px}
+.row strong{font-weight:620}
+.tracks{display:grid;gap:4px}
+.bar{display:block;height:7px;background:var(--muted,#f0f1f1);border-radius:2px;overflow:hidden}
+.bar:before{display:block;content:'';width:var(--len);height:100%;background:var(--avg);border-radius:inherit}
+.bar+.bar:before{background:var(--slow)}
+.ticks{display:flex;justify-content:space-between;align-items:center;font-size:11px}
+p{margin:11px 0 4px;font-size:13px;line-height:1.55}
+footer{line-height:1.5}
+@media(max-width:485px){.row{grid-template-columns:71px minmax(16px,1fr) 43px 43px 50px;gap:5px;font-size:12px}.row.th,.ticks{font-size:10px}.row b{font-size:12px}body{font-size:13px}.ticks span:nth-child(2){display:none}button{padding:6px 8px}header{gap:9px}aside{font-size:11px}}
+</style>
+<header><nav aria-label="비교 기준"><button aria-pressed="true">실제 화면</button><button aria-pressed="false">구간별 끊김</button><button aria-pressed="false">내장 그래픽</button></nav><aside><span><i></i>평균 FPS</span><span><i class="slow"></i>하위 1% FPS</span></aside></header>
+<div role="table" aria-label="프레임 실측">
+<div class="row th" role="row"><span role="columnheader" id="label"></span><div aria-hidden="true" class="ticks"><span>0</span><span id="mid">75</span><span id="end">150</span></div><span role="columnheader">평균</span><span role="columnheader">하위 1%</span><span role="columnheader">50ms 초과</span></div>
+<div id="rows" role="rowgroup"></div></div>
+<p id="caption" aria-live="polite"></p>
+<footer id="key"></footer>
+<script>
+const sets=/*DATA*/;
+const el=id=>document.getElementById(id),buttons=Array.from(document.querySelectorAll('button'));
+function render(i){
+ const {rows,cap,title,note,foot}=sets[i];
+ buttons.forEach((b,k)=>b.setAttribute('aria-pressed',i===k));
+ el('label').textContent=title;el('mid').textContent=cap/2;el('end').textContent=cap;
+ const bar=v=>'<span class="bar" style="--len:'+Math.min(100,v/cap*100)+'%"></span>';
+ el('rows').innerHTML=rows.map(([key,avg,low,n])=>'<div role="row" class="row"><b role="rowheader">'+key+'</b><div class="tracks" aria-hidden="true">'+bar(avg)+bar(low)+'</div><strong role="cell">'+avg.toFixed(i===0?2:1)+'</strong><strong role="cell">'+low.toFixed(i===0?2:1)+'</strong><span role="cell">'+n.toLocaleString('ko-KR')+'회</span></div>').join('');
+ el('caption').textContent=note;el('key').textContent=foot;
+}
+buttons.forEach((b,i)=>b.onclick=()=>render(i));render(0);
+</script>
+</html>

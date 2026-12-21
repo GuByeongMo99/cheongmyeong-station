@@ -1,0 +1,238 @@
+{
+  "a": {
+    "width": 2048,
+    "height": 1165,
+    "used": 2225706
+  },
+  "b": {
+    "width": 4096,
+    "height": 6441,
+    "used": 24384991
+  },
+  "c": {
+    "width": 4096,
+    "height": 3632,
+    "used": 13652413
+  },
+  "air": {
+    "width": 224,
+    "height": 336,
+    "depth": 64
+  },
+  "stride": 22,
+  "probes": 255431,
+  "materials": [
+    "plaster",
+    "ceiling",
+    "fracture",
+    "grate",
+    "beam",
+    "fixture",
+    "platform",
+    "wall",
+    "column",
+    "joint",
+    "tactile",
+    "steps",
+    "banister",
+    "gate",
+    "trackBed",
+    "rail",
+    "sleeper",
+    "conduit",
+    "tunnel",
+    "sign",
+    "bolt",
+    "bench",
+    "rubble",
+    "wetMark",
+    "duct",
+    "leaf",
+    "branch",
+    "mortar",
+    "aggregate",
+    "rebar",
+    "backfill",
+    "tileShard",
+    "wire",
+    "tie",
+    "enamel",
+    "opal",
+    "socket",
+    "reflector",
+    "trim",
+    "spall",
+    "boreBed",
+    "boreLiner",
+    "boreRib",
+    "boreScar",
+    "boreMud",
+    "borePlate",
+    "flood",
+    "boreCable",
+    "boreMetal",
+    "boreBox",
+    "borePipe",
+    "boreHazard",
+    "boreCeramic",
+    "boreYellow",
+    "boreLabel",
+    "boreInsulator",
+    "carBody",
+    "carTeal",
+    "carFrame",
+    "carRubber",
+    "carGlass",
+    "carRust",
+    "carStripe",
+    "carLamp",
+    "carSeat",
+    "carMark",
+    "carSteel",
+    "carDark",
+    "waymark",
+    "quayStone",
+    "quayMortar",
+    "quayStucco",
+    "quayPaver",
+    "quayBrick",
+    "quayBark",
+    "quaySteel",
+    "quayEnamel",
+    "quayRust",
+    "quayRubber",
+    "quayGreen",
+    "quayAmber",
+    "quayTimber",
+    "quayGlass",
+    "quayBlue",
+    "quayPlate",
+    "quayLetter",
+    "outFrame",
+    "outZinc",
+    "outLight",
+    "outTeal",
+    "outSafety",
+    "outVermilion",
+    "outRubber",
+    "outAsh",
+    "outCanvas",
+    "outWood",
+    "outGlass",
+    "outPaper",
+    "outPorcelain",
+    "outInk",
+    "outPrint"
+  ],
+  "vertices": 1397736,
+  "sunlight": [
+    1,
+    0.855,
+    0.653
+  ],
+  "skylight": [
+    0.154,
+    0.192,
+    0.258
+  ],
+  "sun": [
+    -0.63,
+    1,
+    -0.25
+  ],
+  "solarRadius": 0.00465,
+  "shaft": {
+    "y": 5.81,
+    "x0": -8.232,
+    "x1": -1.82,
+    "z0": -12.36,
+    "z1": -5.58
+  },
+  "apertures": [
+    {
+      "y": 5.81,
+      "x0": -8.232,
+      "x1": -1.82,
+      "z0": -12.36,
+      "z1": -5.58
+    },
+    {
+      "x0": -3.6550000000000002,
+      "x1": -2.165,
+      "z0": -0.21999999999999975,
+      "z1": 4.38,
+      "y": 7.78
+    },
+    {
+      "x0": -3.4299999999999997,
+      "x1": -2.45,
+      "z0": -22.459999999999997,
+      "z1": -18.66,
+      "y": 7.01
+    },
+    {
+      "x0": 0.45500000000000007,
+      "x1": 1.625,
+      "z0": -33.76,
+      "z1": -29.54,
+      "y": 7.3
+    },
+    {
+      "x0": -3.31,
+      "x1": -2.39,
+      "z0": -44.699999999999996,
+      "z1": -41.1,
+      "y": 6.92
+    },
+    {
+      "x0": 1.5999999999999999,
+      "x1": 2.7,
+      "z0": -48.074999999999996,
+      "z1": -44.225,
+      "y": 7.18
+    },
+    {
+      "x0": -14.215,
+      "x1": -13.445,
+      "z0": -14.495,
+      "z1": -11.545,
+      "y": 9.44
+    },
+    {
+      "x0": 0.31,
+      "x1": 2.72,
+      "z0": -55.398,
+      "z1": -52.84,
+      "y": 5.434
+    },
+    {
+      "y": 18,
+      "x0": -40,
+      "x1": -15.35,
+      "z0": -29.5,
+      "z1": -0.45
+    },
+    {
+      "x0": -3.06,
+      "x1": 2.32,
+      "y": 6.42,
+      "z0": -65.48,
+      "z1": -51.79
+    }
+  ],
+  "profile": {
+    "quality": 1,
+    "sharp": 128,
+    "paths": 768,
+    "bounces": 5,
+    "sunSamples": 100,
+    "nearSamples": 96,
+    "air": {
+      "width": 224,
+      "height": 336,
+      "depth": 32
+    }
+  },
+  "hash": "fac63407bf3bd3db0032b7c9a46e80caa91b26109070dc3e5e0fcc363b485bc2",
+  "compressed": 22271147
+}

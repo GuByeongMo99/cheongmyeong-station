@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>청명역 | Windows 성능 시험과 출시 판단</title>
+<style>
+:root{--bg:#0d1516;--panel:#142223;--line:#314243;--text:#f0f4ec;--dim:#acc1bd;--mint:#94e5c3;--orange:#ffc486;--warn:#f2ac78;--shadow:#081211;--grid:rgba(170,209,196,.14)}
+*{box-sizing:border-box}body{background:var(--bg);color:var(--text);margin:0;font:16px/1.7 "Pretendard","Malgun Gothic",system-ui,sans-serif;letter-spacing:-.018em;font-variant-numeric:tabular-nums;word-break:keep-all;overflow-wrap:break-word}
+a{color:var(--mint);text-underline-offset:4px}a:hover{color:white}button,select{color:inherit;font:inherit}button,select,.action{background:var(--panel);border:1px solid var(--line);border-radius:7px;cursor:pointer;padding:.6em 1em}
+button[aria-pressed=true],.solid{color:var(--shadow);font-weight:700;background:var(--mint);border-color:var(--mint)}
+button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--mint);outline-offset:4px}
+.action{display:inline-block;text-decoration:none;line-height:1.5;font-size:.91rem}.solid:hover{color:#112328;background:#caffdf}button:hover{border-color:var(--mint)}
+h1,h2,h3,p,ol,figure,ul,dl{margin:0}h1,h2,h3{letter-spacing:-.04em;text-wrap:balance}h2{font-size:clamp(1.45rem,3vw,2.05rem);line-height:1.34}h3{font-size:1.15rem}h1{font-size:clamp(3.2rem,7vw,5.7rem);font-weight:740;letter-spacing:-.08em;line-height:1.08}
+p{max-width:78ch}b{font-weight:660}strong,.green{color:var(--mint)}.alert{color:var(--orange)}
+main,.container{max-width:1140px;padding:0 clamp(16px,4vw,58px);margin:auto}section{padding:49px 0;border-bottom:1px solid var(--line)}section>p{margin:14px 0 20px;color:var(--dim)}
+header{border-bottom:1px solid var(--line)}.mast{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;letter-spacing:.075em;color:var(--dim);padding-block:19px}
+.tag{display:flex;align-items:center;gap:9px;color:var(--mint);font-weight:700}.mark{display:inline-grid;place-items:center;font-weight:700;font-size:11px;letter-spacing:.03em;height:23px;padding:0 9px;color:#0e251f;background:var(--mint);border-radius:14px}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:#111e20}
+.hero img,.hero:after{position:absolute;inset:0;width:100%;height:100%;z-index:-1;object-fit:cover;object-position:50% 51%}
+.hero:after{content:"";background:linear-gradient(90deg,rgba(4,12,13,.96),rgba(9,21,21,.68) 40%,rgba(11,21,21,.12) 90%),linear-gradient(0deg,rgba(7,15,16,.5),transparent 35%)}
+.hero .container{padding-block:clamp(38px,6vw,85px)}.hero h1{margin:12px 0 20px}.hero p{font-size:clamp(16px,2.5vw,21px);font-weight:580;line-height:1.55}.hero .buttons{margin-top:25px}.hero small{display:block;margin-top:13px;color:#d3dfd7;font-size:.79rem}
+.buttons,.tools,.tabs,.sources{display:flex;flex-wrap:wrap;align-items:center;gap:9px}.sources{gap:7px 22px;font-size:.91rem}
+.sub,.eyebrow{color:var(--mint);font-size:.78rem;font-weight:750;letter-spacing:.09em}.sub{display:block;margin:0 0 10px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:22px 0 0}
+.kpis>div{background:var(--panel);padding:20px 23px}.kpis dt{color:var(--dim);font-size:.88rem}.kpis dd{margin:3px 0 0 0;line-height:1.28;font-size:clamp(1.55rem,3vw,2.3rem);font-weight:680;letter-spacing:-.04em}
+.kpis dd small{font-weight:400;font-size:.85rem;letter-spacing:0}.kpis>div>small{display:block;color:var(--dim);line-height:1.5;font-size:.8rem;margin-top:7px}
+.wrap{overflow:auto;scrollbar-width:thin}table{width:100%;border-collapse:collapse;font-size:.94rem;line-height:1.45;text-align:right;white-space:nowrap}
+td,th{padding:14px 10px;border-bottom:1px solid var(--line)}th{font-weight:600}th:first-child,td:first-child{text-align:left;padding-left:1px}th:last-child,td:last-child{padding-right:1px}thead th{font-weight:500;font-size:.81rem;color:var(--dim)}
+td small,th small{display:block;font-weight:400;color:var(--dim);font-size:12px;margin-top:2px}#display tr:nth-child(2) td:nth-child(3),#display tr:nth-child(2) td:nth-child(4){color:var(--orange);font-weight:700}
+.note,.foot,figcaption{color:var(--dim);font-size:.84rem;line-height:1.65;margin-top:13px}.note{max-width:none}
+.callout{background:#212822;border-left:3px solid var(--orange);margin:22px 0;padding:18px 23px;color:#e8e6d7}.callout p{margin-top:4px;font-size:.95rem}
+.box{padding:22px;border:1px solid var(--line);border-radius:11px;background:var(--panel);margin-top:22px}
+.tools{justify-content:space-between}.tabs button,select{font-size:.84rem;line-height:1.4;padding:.48em .87em}
+#chart{margin:22px 0 7px;display:grid;align-items:end;grid-template-columns:repeat(64,1fr);gap:2px;position:relative;height:155px;border-bottom:1px solid var(--line);background:repeating-linear-gradient(to top,transparent 0 calc(25% - 1px),var(--grid) calc(25% - 1px) 25%)}
+#chart:before{content:"50 ms";position:absolute;bottom:40%;width:100%;border-bottom:1px dashed var(--orange);font-size:12px;line-height:1.6;color:var(--orange);pointer-events:none;z-index:1}
+#chart button{background:none;position:relative;min-width:0;border:0;border-radius:0;height:100%;padding:0}
+#chart button:after{content:'';position:absolute;bottom:0;left:0;width:100%;height:var(--h);background:var(--hue);border-radius:2px 2px 0 0;opacity:.9}
+#chart button:hover,#chart button[aria-current=true]{background:#87c7b629}#chart button[aria-current=true]:after{background:white}
+.axis{display:flex;justify-content:space-between;color:var(--dim);font-size:.78rem}.readout{margin:13px 0;font-size:.88rem;min-height:1.6em;line-height:1.5}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:29px;align-items:start;margin-top:22px}.g2>div{min-width:0}.g2 h3{margin-bottom:9px}.g2 p{font-size:.93rem;color:var(--dim);margin-top:9px}
+.render{width:100%;display:block;aspect-ratio:16/9;object-fit:cover;border-radius:8px}.compare{margin-top:19px}.compare .tools{margin-bottom:13px}
+.checks,.gates{list-style:none;padding:0}.checks li,.gates li{border-top:1px solid var(--line);padding:15px 0;display:flex;align-items:baseline;gap:14px}.checks b{color:var(--mint);min-width:64px;font-size:.9rem}.checks li:last-child b{color:var(--orange)}.checks span,.gates span{color:var(--dim);font-size:.94rem}.gates b{flex:0 0 190px}.gates li:last-child{padding-bottom:4px}
+details{margin-top:20px;border:1px solid var(--line);padding:14px 20px;border-radius:8px}summary{cursor:pointer;color:var(--mint);font-size:.95rem}details[open] summary{margin-bottom:14px}details p{margin-top:9px;color:var(--dim);font-size:.9rem}code{overflow-wrap:anywhere;font-family:Consolas,monospace;font-size:.85rem}
+kbd{white-space:nowrap;border:1px solid var(--line);border-radius:5px;padding:1px 6px;background:var(--panel);color:var(--text);line-height:1.6;font-family:inherit;font-size:.85em}.controls{margin-top:20px;font-size:.95rem;line-height:2;max-width:none}
+footer{padding:28px 0 52px;color:var(--dim);font-size:.84rem}.memory{display:block;width:100%;height:118px;margin-top:20px}noscript{display:block;padding:24px}
+@media(max-width:720px){body{font-size:15px}section{padding:34px 0}.g2{grid-template-columns:1fr;gap:18px}.kpis>div{padding:15px}.gates li{display:block}.gates b{display:block;margin-bottom:4px}.tools{gap:12px}.box{padding:15px}#chart{gap:1px}.hero:after{background:linear-gradient(90deg,#071617ea,#07161766),linear-gradient(0deg,#081415aa,transparent)}.wrap{padding-bottom:3px}table{font-size:.85rem}td,th{padding:11px 8px}.tabs{gap:4px}.tabs button{font-size:.8rem}.note{font-size:.82rem}.kpis dd{font-size:1.55rem}}
+@media(max-width:515px){.mast{font-size:11px}.kpis{grid-template-columns:1fr}.kpis>div{display:flex;align-items:baseline;flex-wrap:wrap;justify-content:space-between;gap:2px 7px}.kpis dd{margin:0;white-space:nowrap;font-size:1.17rem}.kpis>div>small{width:100%;margin:3px 0 0}.kpis dt{font-size:.8rem}.kpis dd small{font-size:.74rem}.tabs button{padding:.45em .66em}.callout{padding:15px 16px}.readout{min-height:3.2em}.hero .action{font-size:.84rem}.checks li{gap:8px}.checks b{min-width:54px}.hero h1{margin-top:10px}.hero .container{padding-block:32px}.hero small{line-height:1.6}}
+@media print{.buttons,.tabs,select,#chart,.axis,.readout,details{display:none}.hero:after,.hero img{display:none}body,:root{--bg:white;--text:black;--dim:#333;--mint:#115937;--panel:#f2f4f3;--line:#999;--orange:#754300}.hero,.callout{background:white;color:black}.hero small{color:black}.hero .container,section{padding-block:15px}.box,.kpis,table,figure{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div class="container mast"><div class="tag"><span class="mark">4107</span> 청명역 &nbsp; / &nbsp; 침수 터널</div><span>WINDOWS x64 &nbsp; · &nbsp; v0.5.0 &nbsp; · &nbsp; 2026.12.20</span></div></header>
+<div class="hero"><img src="platform.jpg" alt="실행 파일에서 촬영한 청명역 승강장"><div class="container">
+<span class="eyebrow">프레임 측정과 출시 판단</span><h1>청명역</h1>
+<p>탐험 데모로는 시험 배포가 가능합니다.<br>상용 오픈월드 출시는 아직 이릅니다.</p>
+<div class="buttons"><a class="action solid" href="Cheongmyeong-Windows-x64.zip" download>0.5.0 ZIP 받기 &nbsp; ↓</a><a class="action" href="../optimization/index.html">최신판 0.6.0과 비교</a></div>
+<small>압축을 풀고 Cheongmyeong.exe를 실행하세요. 서명 전 시험판이며 WebView2 Runtime이 필요합니다.</small>
+</div></div>
+<noscript>측정 데이터를 보려면 이 로컬 보고서에서 자바스크립트를 허용해 주세요.</noscript>
+<main>
+<section id="screen">
+<span class="sub">01 &nbsp; / &nbsp; 윈도우 화면 출력</span>
+<h2>평균은 높지만 열차 앞에서 끊김이 발생했습니다</h2>
+<p>승강장에서 계단을 오르고 선로로 내려가 침수 터널과 4107호를 지나 다시 돌아왔습니다. 윈도우가 실제로 표시한 프레임 간격을 게임의 그래픽 프로세스에서 64초씩 기록했습니다.</p>
+<dl class="kpis" id="summary"></dl>
+<p id="regular"></p>
+<p class="note">Windows 11 · Ryzen 7 7800X3D · 메모리 32GB · GeForce RTX 5080 · 4K 144Hz 주 모니터 한 대에 게임을 표시한 결과입니다.</p>
+<div class="wrap" tabindex="0"><table aria-label="화면 출력 실측"><thead><tr><th>화면과 화질</th><th>평균 FPS</th><th>하위 1% FPS</th><th>50ms 초과</th><th>최장 간격</th><th>미표시 / 제출</th></tr></thead><tbody id="display"></tbody></table></div>
+<p class="note">하위 1% FPS는 가장 느린 프레임 1%의 평균 간격을 초당 프레임으로 환산한 값입니다. 이 값이 낮을수록 화면이 끊기기 쉽습니다. 50ms를 넘기면 한 장이 60 FPS 기준 세 프레임보다 오래 남습니다. 미표시 수는 제출했지만 실제로 화면에 나오지 않은 프레임 수입니다.</p>
+<div class="callout"><b class="alert" id="verdict"></b><p>FHD 창은 바탕화면과 합성됐고, 화면을 가득 채운 4K에서는 독립 출력으로 바뀌었습니다. 4K는 한 번만 측정했습니다. 해상도에 따른 차이와 윈도우 출력 방식의 영향을 이번 결과만으로 분리할 수 없습니다.</p></div>
+<div class="box">
+<div class="tools"><h3>초마다 가장 오래 걸린 프레임</h3><div class="tabs" id="views" aria-label="화면 출력 측정 선택"></div></div>
+<p class="note">막대가 높을수록 지연이 큽니다. 점선은 50ms입니다. 막대를 가리키거나 탭해서 해당 시점의 수치를 볼 수 있습니다.</p>
+<div id="chart" role="group" aria-label="초별 최대 표시 간격"></div>
+<div class="axis" aria-hidden="true"><span>0초</span><span>16초</span><span>32초</span><span>48초</span><span>64초</span></div>
+<div class="readout" id="readout" aria-live="polite"></div>
+<div class="wrap" tabindex="0"><table aria-label="구간별 화면 출력"><thead><tr><th>이동 구간</th><th>평균 FPS</th><th>하위 1% FPS</th><th>50ms 초과</th><th>최장 간격</th></tr></thead><tbody id="sections"></tbody></table></div>
+<p class="note" id="pm-info"></p>
+</div>
+</section>
+<section>
+<span class="sub">02 &nbsp; / &nbsp; 게임 안에서 잰 프레임</span>
+<h2>EXE와 브라우저에서 같은 경로를 달렸습니다</h2>
+<p>아래 수치는 게임 안에서 <kbd>F8</kbd>을 눌러 보는 값입니다. 화면을 그릴 기회가 온 간격을 재므로 윈도우의 실제 표시 수치와 다를 수 있습니다. 브라우저는 동일한 HTML을 Chrome의 화면 없는 창에서 열었습니다.</p>
+<div class="wrap" tabindex="0"><table aria-label="F8 성능 측정"><thead><tr><th>실행 조건</th><th>평균 FPS</th><th>하위 1% FPS</th><th>50ms 초과</th><th>열차 앞 평균</th><th>측정 시간</th></tr></thead><tbody id="inside"></tbody></table></div>
+<p class="note">EXE의 FHD 1·2차, 4K와 기본 창은 위의 화면 출력과 동시에 측정한 수치입니다. 그 외 기록은 화면을 표시하지 않고 렌더링했습니다. 실행 시점과 그래픽 부하가 다르므로 이 표로 EXE와 브라우저의 우열을 정할 수 없습니다. 해상도는 실제로 그린 픽셀 수입니다.</p>
+<div class="g2">
+<div><h3>내장 그래픽에서의 선택</h3><p id="integrated"></p><p>두 조건 모두 1280 × 720 창에서 실행했습니다. 성능 모드는 내부 해상도를 낮추고 반사, 잔해와 손전등 그림자를 단순화합니다. 같은 PC의 내장 GPU로 측정했으므로 일반 노트북의 성능을 예측하기는 어렵습니다.</p></div>
+<div><h3>자기 PC에서 확인하는 법</h3><p><kbd>F2</kbd>로 화질을 고른 뒤 <kbd>F3</kbd>로 프레임과 해상도를 확인하세요. <kbd>F8</kbd>을 누르면 잠시 준비한 다음 자동 왕복이 시작됩니다. 가장 느린 장소와 하위 1%를 함께 살펴보세요.</p><p><kbd>F11</kbd>은 전체 화면 전환입니다. 측정 중 크기를 바꾸거나 <kbd>Esc</kbd>를 누르면 측정을 중단하고 원래 자리로 돌아갑니다. 기기가 느리면 64초보다 오래 걸릴 수 있습니다.</p></div>
+</div>
+<figure class="compare">
+<div class="tools"><h3>배포본에서 촬영한 장면</h3><div class="tabs" id="spots" aria-label="장소와 화질 선택"></div></div>
+<a id="fullshot" href="water.jpg"><img class="render" id="photograph" src="water.jpg" alt="침수 선로"></a>
+<figcaption id="photolabel"></figcaption>
+</figure>
+<div id="lab" class="box" hidden>
+<div class="tools"><h3>열차 앞에서 무엇을 그릴 때 오래 걸릴까</h3><div class="tabs" id="cost-views" aria-label="장치별 렌더링 비용"></div></div>
+<p class="note" id="description"></p>
+<div class="wrap" tabindex="0"><table aria-label="각 기능을 따로 끈 실험의 프레임당 렌더링 시간"><thead><tr><th>경로상 위치</th><th>모두 켜기</th><th>손전등만 끄기</th><th>반사만 끄기</th><th>잔해·식물 끄기</th></tr></thead><tbody id="cost"></tbody></table></div>
+<p id="interpret" class="note"></p>
+<p class="note">실제 EXE와 같은 HTML을 Chrome에서 열고 각 위치에서 같은 각도로 시선을 움직였습니다. 실행 순서를 바꿔 8회씩 측정한 다음 각 기능을 켰을 때와 껐을 때의 중앙값을 비교했습니다. 화면 표시를 기다리지 않고 여러 장을 연속으로 그린 시간이라 위의 FPS와 직접 환산할 수 없습니다. 이 결과만으로 윈도우가 화면을 늦게 표시한 원인을 확정하기는 어렵습니다.</p>
+</div>
+</section>
+<section>
+<span class="sub">03 &nbsp; / &nbsp; 연속 주행과 패키지 검사</span>
+<h2 id="long-title">게임을 끄지 않고 같은 구간을 반복했습니다</h2>
+<p id="long-note"></p>
+<dl id="long-stats" class="kpis"></dl>
+<div class="box">
+<div class="tools"><h3>실행 중 게임이 확보한 메모리</h3><span class="foot" id="span-memory"></span></div>
+<svg class="memory" id="memory" viewBox="0 0 900 118" role="img" preserveAspectRatio="none" aria-label="시간에 따른 게임과 자식 프로세스의 전용 커밋 메모리 변화"></svg>
+<div id="memtime" class="axis"></div>
+<p id="memory-note" class="note"></p><p id="gpu-note" class="note"></p>
+</div>
+<details><summary>왕복별 프레임과 리소스 수</summary>
+<div class="wrap" tabindex="0"><table aria-label="장시간 검사 회차별 수치"><thead><tr><th>왕복</th><th>평균 FPS</th><th>하위 1%</th><th>50ms 초과</th><th>형상</th><th>텍스처</th><th>프로그램</th></tr></thead><tbody id="cycles"></tbody></table></div>
+<p>형상과 텍스처는 렌더러에 등록된 객체 수입니다. 프로그램은 불러온 셰이더 프로그램 수입니다. 메모리 누수까지 판정하려면 더 긴 실행과 여러 장면의 전환 검사가 필요합니다.</p></details>
+<div class="g2"><div>
+<h3>실행과 조작 검사</h3>
+<ul class="checks" id="checks">
+<li><b>파일</b><span>ZIP을 별도 폴더에 풀어 실행했습니다. 원본 EXE와 압축을 푼 EXE의 SHA-256이 일치했습니다.</span></li>
+<li><b>조작</b><span>15개 지점 이동, 걷기, 손전등, 화질 세 단계, FPS 표시, 전체 화면 전환과 복귀를 확인했습니다.</span></li>
+<li id="normal"></li>
+<li id="regression"></li>
+<li id="recover"></li>
+<li><b>미확인</b><span>다른 PC의 첫 설치, 실제 스피커 출력, 여러 시간에 걸친 플레이, 다른 드라이버 환경은 확인하지 못했습니다.</span></li>
+</ul>
+</div><figure><img class="render" src="breaker.jpg" alt="손전등으로 밝힌 침수 터널 배전함"><figcaption>압축을 푼 EXE에서 손전등으로 배전함을 비춘 장면입니다. 별도 서버 없이 내장된 자료로 실행했습니다.</figcaption></figure></div>
+</section>
+<section id="launch">
+<span class="sub">04 &nbsp; / &nbsp; 상용 출시 전 과제</span>
+<h2>다음 목표는 청명역 한 곳에서 끝나는 임무입니다</h2>
+<p>탐험과 조명 연출을 시험하기에는 충분합니다. 현재는 승강장에서 열차 옆문까지 걸을 수 있습니다. 임무와 진행 저장, 다른 구역을 불러오는 기능은 아직 구현되지 않았습니다.</p>
+<ol class="gates">
+<li><b>1 &nbsp; 끊김 재현과 개선</b><span>열차 앞에서 손전등 그림자와 반사를 그리는 비용부터 낮춰 봅니다. 변경 전후를 같은 PC와 같은 창 크기에서 반복 측정해 실제 표시 간격을 비교합니다. 기본 창에서 제출한 프레임이 생략된 원인도 따로 확인해야 합니다.</span></li>
+<li><b>2 &nbsp; 한 편의 플레이 완성</b><span>빠진 퓨즈를 찾아 배수 펌프를 켜고 4107호의 옆문을 연 뒤, 다시 실행했을 때 이전 상태가 남는 짧은 임무를 권합니다. 이때 목표와 보상, 실패 후 복구까지 시험할 수 있습니다.</span></li>
+<li><b>3 &nbsp; 오픈월드 부하 검증</b><span>인접한 역이나 지상 구역을 붙이고 이동 중 로딩과 해제, 적과 생존자의 행동을 켠 상태에서 같은 측정을 반복합니다. 현재 역 하나의 FPS로 전체 월드의 성능을 보장할 수 없습니다.</span></li>
+<li><b>4 &nbsp; 배포 환경 검증</b><span>보급형·중급 그래픽카드와 노트북에서 최소 사양을 정합니다. 한 시간 이상 구동해 메모리가 회수되는지 보고, 새 PC에서 WebView2가 없을 때의 설치 안내와 공개 빌드의 서명 및 라이선스 고지를 확인합니다.</span></li>
+</ol>
+<p class="controls">게임을 열고 화면을 클릭해 <kbd>W A S D</kbd>로 이동하세요. <kbd>N</kbd> 터널 안쪽 · <kbd>U</kbd> 배전함 · <kbd>K</kbd> 침수 선로 · <kbd>Y</kbd> 열차 앞 · <kbd>F</kbd> 손전등 · <kbd>1</kbd> 승강장 · <kbd>Alt + F4</kbd> 종료</p>
+<div class="sources"><a href="../../windows/게임 안내.txt">전체 조작 안내</a><a href="../../index.html#tunnel">브라우저에서 터널 열기</a><a href="https://learn.microsoft.com/ko-kr/microsoft-edge/webview2/concepts/distribution">Microsoft 런타임 안내</a></div>
+<details><summary>검사 환경, 측정 방법과 원자료</summary>
+<p id="platform"></p><p id="version"></p>
+<p>실제 출력은 <a href="https://github.com/GameTechDev/PresentMon/releases/tag/v2.6.1">Intel PresentMon 2.6.1</a>으로 게임의 WebView2 GPU 프로세스 한 개만 추적했습니다. 각 실행에서 표시 체인 하나와 측정 구간 양끝을 확인했습니다. 화면에 나오지 않은 프레임을 제외한 msBetweenDisplayChange를 집계했습니다. 구간별 통계는 게임에서 잰 각 구간의 소요 시간을 기준으로 표시 로그의 프레임 제출 시점을 대응시킨 근삿값입니다.</p>
+<p>게임 내부는 requestAnimationFrame의 타임스탬프 차이를 사용합니다. 화면 출력과 게임 내부 모두 전체 프레임 수를 전체 간격의 합으로 나눴습니다. 하위 1%는 표본 수의 1%를 올림해 가장 긴 간격부터 집계했습니다. 게임 경로에는 충돌, 발걸음, 물결, 손전등과 카메라 회전이 포함됩니다. 측정 프로필에서는 게임 출력만 음소거했습니다.</p>
+<p>연속 시험은 동일 EXE의 진단 경로에서 HUD 측정창 없이 진행했습니다. 전용 커밋 메모리는 게임과 WebView2 프로세스를 합산했습니다. 이 수치에는 시스템 전체 메모리나 그래픽카드 전용 메모리는 포함하지 않았습니다.</p>
+<p id="hash"></p>
+<div class="sources"><a href="measurements.json">결과 JSON</a><a href="intervals.json.gz" download>프레임 간격과 센서 기록</a><a href="tests.tap">자동 검사 기록</a><a href="../../tools/windows/BENCHMARK.md">시험 재현 안내</a></div>
+</details>
+</section>
+<footer>청명역 0.5.0 &nbsp; / &nbsp; 이 보고서는 로컬 측정값과 실행 중 촬영한 화면으로 만들었습니다.</footer>
+</main>
+<script>
+const measurements=/*DATA*/;
+/*UI*/
+</script>
+</body></html>

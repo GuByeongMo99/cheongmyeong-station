@@ -1,0 +1,35 @@
+node_modules/
+.work/
+Thumbs.db
+*.log
+
+# Rebuilt locally, distributed separately from the source tree.
+/index.html
+/Cheongmyeong.exe
+/review/
+/concept/
+/LOCAL_GUIDE.md
+/assets/survivor.bin
+*.mp4
+*.zip
+*.pdb
+*.ilk
+*.dll
+*.nupkg
+*.dmp
+
+# Preserve original texture references and high-res working data locally.
+/tools/face/ref/*.png
+__pycache__/
+*.py[cod]
+.DS_Store
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.pfx
+*.p12
+*.cer
+*.user
+.vs/
